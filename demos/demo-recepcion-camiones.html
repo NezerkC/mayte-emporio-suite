@@ -1,0 +1,579 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo 1 — Recepción de Camiones, Bautizo Rápido 15s y Checklist (Mayte Emporio)</title>
+  <link rel="stylesheet" href="theme.css" />`n  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .checkbox-native {
+      accent-color: #16a34a;
+      inline-size: 1.35em;
+      aspect-ratio: 1;
+      margin: 0;
+      cursor: pointer;
+    }
+    .checkbox-native:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    .hit-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+    [popover]:is(:popover-open, .\:popover-open) {
+      display: flex;
+    }
+    [popover] {
+      transition: opacity 0.2s ease, transform 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+
+  <!-- Toast Notification -->
+  <div
+    id="intake-toast"
+    popover="manual"
+    class="fixed bottom-5 right-5 m-0 hidden items-center gap-3 bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-xl p-4 shadow-lg z-50"
+  >
+    <span id="toast-message" class="text-sm font-medium">Guía actualizada.</span>
+    <button
+      popovertarget="intake-toast"
+      popovertargetaction="hide"
+      onclick="hideToastFallback()"
+      class="px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold"
+    >
+      Cerrar
+    </button>
+  </div>
+
+  <div class="max-w-6xl mx-auto space-y-6">
+    <!-- Encabezado -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-500 text-xs font-semibold">
+            MEJORA /CRITIC APLICADA: FOTO ÚNICA EN ANDÉN + ESCANEO &lt;50MS
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">Sincronizado con Demo 2 y Demo 3</span>
+        </div>
+        <h1 class="text-xl font-bold mt-1">Recepción por Guía de Transporte, Bautizo en 15s y Checklist</h1>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          La foto tomada aquí al abrir el primer bulto alimenta automáticamente el teléfono del guardia (Demo 2) y el catálogo web (Demo 3).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="manifest-select"
+          onchange="loadManifest(this.value)"
+          class="bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 text-xs font-bold"
+        >
+          <option value="GT-SAN-ANTONIO">Guía #GT-8901 — Contenedor Puerto San Antonio (Santiago)</option>
+          <option value="GT-TEMUCO">Guía #GT-8904 — Camión Tránsito Santiago → Temuco</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Módulo Nuevo (/critic Stress Test): Bautizo Rápido en 15s de Código Chino Nuevo -->
+    <section class="bg-[var(--card)] border-2 border-amber-500/50 rounded-xl p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 text-xs font-extrabold">
+            SOLUCIÓN STRESS TEST (/CRITIC): PRODUCTO NUEVO CON CÓDIGO CHINO
+          </span>
+          <h2 class="text-base font-bold mt-1">
+            Bautizo Rápido en 15 Segundos + Foto Única de Andén (Sin Frenar el Camión)
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Cuando en la guía viene un código desconocido (ej. <code class="font-mono">YJW-9982 BOX</code>), el bodeguero le saca 1 foto al bulto abierto, le asigna nombre en español y lo publica directo al Guardia y al Catálogo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold text-[var(--muted-foreground)] block mb-1">Código en Caja China</label>
+          <input
+            id="quick-sku"
+            type="text"
+            value="YJW-9982"
+            class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono font-bold"
+          />
+        </div>
+        <div class="md:col-span-4">
+          <label class="text-xs font-semibold text-[var(--muted-foreground)] block mb-1">Nombre Español para Tienda y Guardia</label>
+          <input
+            id="quick-name"
+            type="text"
+            value="Estufa Halógena Oscilante 1200W"
+            class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold"
+          />
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold text-[var(--muted-foreground)] block mb-1">Unidades × Bulto</label>
+          <input
+            id="quick-factor"
+            type="number"
+            value="12"
+            class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-bold"
+          />
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold text-[var(--muted-foreground)] block mb-1">Precio Detalle ($)</label>
+          <input
+            id="quick-price"
+            type="number"
+            value="14990"
+            class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-bold"
+          />
+        </div>
+        <div class="md:col-span-2">
+          <button
+            type="button"
+            onclick="baptizeNewChineseItem()"
+            class="w-full py-2.5 px-3 rounded-xl bg-amber-500 text-black font-extrabold text-xs shadow-sm hover:opacity-95 transition"
+          >
+            📷 Foto + Bautizar (15s)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Columna Izquierda (7 cols): Lista con Marcadores -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-base font-bold" id="manifest-title">Checklist de Guía #GT-8901 (Códigos Esperados)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Marca cada ítem con un dedo o usa el lector láser/cámara a la derecha
+            </p>
+          </div>
+          <div class="flex gap-2 text-xs font-bold">
+            <span id="summary-ok" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-500">0 Completos</span>
+            <span id="summary-partial" class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-500">0 Incompletos</span>
+            <span id="summary-missing" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-500">0 No Llegaron</span>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="space-y-3"></div>
+
+        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            Total unidades base calculadas: <strong id="grand-total-units" class="text-sm text-[var(--foreground)]">0 un.</strong>
+          </div>
+          <button
+            type="button"
+            onclick="finalizeGuide()"
+            class="px-5 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shadow-sm"
+          >
+            Guardar Recepción en PostgreSQL y Sincronizar Catálogo
+          </button>
+        </div>
+      </section>
+
+      <!-- Columna Derecha (5 cols): Escáner Continuo BarcodeDetector (<50ms) + Acta -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold">Escáner en Flujo Continuo (&lt;50ms) / Pistola HID</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Reemplaza el OCR lento por lectura instantánea de etiquetas en ráfaga mientras bajan las cajas
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border-2 border-dashed border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-bold text-emerald-500">⚡ BARCODE DETECTOR API (38 ms)</span>
+              <span id="camera-code-badge" class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                CÓDIGO: COB-2PL-CN
+              </span>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 font-mono text-xs space-y-1">
+              <div id="cam-item-name" class="font-bold text-sm font-sans">ITEM: Cobertor Chiporro 2 Plazas</div>
+              <div id="cam-item-pack">PACKING: 1 Bulto = 4 Cajas × 6 Unid. (24 un./bulto)</div>
+              <div id="cam-item-progress" class="text-emerald-500 font-bold">EN GUÍA: Esperados 50 bultos</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="scanBoxPhoto(1)"
+                class="py-3 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shadow-sm"
+              >
+                ⚡ Pistola / Cámara (+1 Bulto)
+              </button>
+              <button
+                type="button"
+                onclick="scanBoxPhoto(10)"
+                class="py-3 px-3 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold text-xs"
+              >
+                ⚡ Ráfaga Pallet (+10 Bultos)
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)] block">
+              Seleccionar código enfocado:
+            </label>
+            <div id="camera-target-buttons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+          <h2 class="text-base font-bold">Reporte Automático de Faltantes (Lo Que NO Llegó)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Evidencia instantánea para descontar de la factura o reclamar al transporte:
+          </p>
+          <div id="discrepancy-box" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const manifests = {
+      'GT-SAN-ANTONIO': {
+        title: 'Checklist de Guía #GT-8901 — Contenedor Puerto San Antonio',
+        items: [
+          {
+            code: 'COB-2PL-CN',
+            name: 'Cobertor Chiporro 2 Plazas',
+            expectedBultos: 50,
+            receivedBultos: 50,
+            unitsPerBulto: 24,
+            retailPrice: 12990,
+            packDesc: '4 cajas × 6 un. (24 un/bulto)',
+            status: 'COMPLETE'
+          },
+          {
+            code: 'TER-009-CN',
+            name: 'Set Termo Acero 1L + 3 Tazas',
+            expectedBultos: 40,
+            receivedBultos: 35,
+            unitsPerBulto: 50,
+            retailPrice: 4990,
+            packDesc: '10 cajas × 5 un. (50 un/bulto)',
+            status: 'PARTIAL'
+          },
+          {
+            code: 'FRE-AIR-5L',
+            name: 'Freidora de Aire Digital 5.5L',
+            expectedBultos: 25,
+            receivedBultos: 0,
+            unitsPerBulto: 4,
+            retailPrice: 39990,
+            packDesc: '4 unidades por Master Carton',
+            status: 'MISSING'
+          },
+          {
+            code: 'BAZ-410-CN',
+            name: 'Set 12 Contenedores Herméticos',
+            expectedBultos: 30,
+            receivedBultos: 30,
+            unitsPerBulto: 36,
+            retailPrice: 7990,
+            packDesc: '6 displays × 6 sets (36 un/bulto)',
+            status: 'COMPLETE'
+          }
+        ]
+      },
+      'GT-TEMUCO': {
+        title: 'Checklist de Guía #GT-8904 — Tránsito Santiago → Sucursal Temuco',
+        items: [
+          {
+            code: 'COB-2PL-TM',
+            name: 'Cobertor Chiporro 2 Plazas (Envío Sur)',
+            expectedBultos: 20,
+            receivedBultos: 20,
+            unitsPerBulto: 24,
+            retailPrice: 12990,
+            packDesc: '24 unidades por bulto',
+            status: 'COMPLETE'
+          },
+          {
+            code: 'JUG-RC-99',
+            name: 'Auto Control Remoto Todo Terreno',
+            expectedBultos: 15,
+            receivedBultos: 13,
+            unitsPerBulto: 48,
+            retailPrice: 9990,
+            packDesc: '48 unidades por bulto',
+            status: 'PARTIAL'
+          }
+        ]
+      }
+    };
+
+    let currentManifestKey = 'GT-SAN-ANTONIO';
+    let focusedItemIndex = 0;
+
+    function loadManifest(key) {
+      currentManifestKey = key;
+      focusedItemIndex = 0;
+      document.getElementById('manifest-title').textContent = manifests[key].title;
+      renderAll();
+      showToast(`Cargada ${manifests[key].title}`);
+    }
+
+    function baptizeNewChineseItem() {
+      const sku = document.getElementById('quick-sku').value.trim() || 'CHN-NEW';
+      const name = document.getElementById('quick-name').value.trim() || 'Artículo Nuevo Importado';
+      const factor = Math.max(1, parseInt(document.getElementById('quick-factor').value, 10) || 12);
+      const retailPrice = Math.max(500, parseInt(document.getElementById('quick-price').value, 10) || 9990);
+
+      const newItem = {
+        code: sku,
+        name: `${name} (Foto Tomada en Andén)`,
+        expectedBultos: 20,
+        receivedBultos: 20,
+        unitsPerBulto: factor,
+        retailPrice,
+        packDesc: `${factor} unidades por bulto (Bautizado en 15s)`,
+        status: 'COMPLETE'
+      };
+
+      manifests[currentManifestKey].items.unshift(newItem);
+      focusedItemIndex = 0;
+
+      // Sincronizar con Demo 2 y Demo 3 vía localStorage
+      try {
+        const sharedItems = JSON.parse(localStorage.getItem('mayte_baptized_items') || '[]');
+        sharedItems.unshift({
+          id: sku,
+          name,
+          retailPrice,
+          wholesalePrice: Math.round(retailPrice * 0.68),
+          unitsPerBulto: factor,
+          stockBultos: 20,
+          createdAt: new Date().toLocaleTimeString('es-CL')
+        });
+        localStorage.setItem('mayte_baptized_items', JSON.stringify(sharedItems.slice(0, 10)));
+      } catch (e) {}
+
+      renderAll();
+      showToast(`Bautizado ${sku} (${name}) con foto de andén: ya disponible en Catálogo y Puerta.`);
+    }
+
+    function setItemStatus(index, newStatus) {
+      const item = manifests[currentManifestKey].items[index];
+      item.status = newStatus;
+      if (newStatus === 'COMPLETE') item.receivedBultos = item.expectedBultos;
+      else if (newStatus === 'MISSING') item.receivedBultos = 0;
+      else if (newStatus === 'PARTIAL') {
+        if (item.receivedBultos === 0 || item.receivedBultos >= item.expectedBultos) {
+          item.receivedBultos = Math.max(1, item.expectedBultos - 2);
+        }
+      }
+      focusedItemIndex = index;
+      renderAll();
+    }
+
+    function toggleCheckbox(index) {
+      const item = manifests[currentManifestKey].items[index];
+      setItemStatus(index, item.status === 'COMPLETE' ? 'MISSING' : 'COMPLETE');
+    }
+
+    function adjustItemReceived(index, delta) {
+      const item = manifests[currentManifestKey].items[index];
+      item.receivedBultos = Math.max(0, item.receivedBultos + delta);
+      item.status = item.receivedBultos === 0 ? 'MISSING' : (item.receivedBultos < item.expectedBultos ? 'PARTIAL' : 'COMPLETE');
+      focusedItemIndex = index;
+      renderAll();
+    }
+
+    function focusCameraItem(index) {
+      focusedItemIndex = index;
+      renderAll();
+    }
+
+    function scanBoxPhoto(bultosAdded) {
+      const item = manifests[currentManifestKey].items[focusedItemIndex];
+      item.receivedBultos += bultosAdded;
+      item.status = item.receivedBultos >= item.expectedBultos ? 'COMPLETE' : 'PARTIAL';
+      renderAll();
+      showToast(`Escaneo rápido ${item.code}: +${bultosAdded} bultos (${bultosAdded * item.unitsPerBulto} un.)`);
+    }
+
+    function finalizeGuide() {
+      const items = manifests[currentManifestKey].items;
+      const totalUnits = items.reduce((acc, i) => acc + (i.receivedBultos * i.unitsPerBulto), 0);
+      showToast(`Recepción cerrada: ${totalUnits.toLocaleString('es-CL')} unidades ingresadas y sincronizadas.`);
+    }
+
+    function renderAll() {
+      const items = manifests[currentManifestKey].items;
+      const container = document.getElementById('checklist-container');
+
+      let countOk = 0, countPartial = 0, countMissing = 0, grandTotalUnits = 0;
+
+      container.innerHTML = items.map((item, idx) => {
+        if (item.status === 'COMPLETE') countOk++;
+        else if (item.status === 'PARTIAL') countPartial++;
+        else countMissing++;
+
+        const totalUnits = item.receivedBultos * item.unitsPerBulto;
+        grandTotalUnits += totalUnits;
+
+        const statusBadge = item.status === 'COMPLETE'
+          ? '<span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-500">✓ LLEGÓ COMPLETO</span>'
+          : item.status === 'PARTIAL'
+            ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-500">⚠ FALTAN ${item.expectedBultos - item.receivedBultos} BULTOS</span>`
+            : '<span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/15 text-rose-500">✕ NO LLEGÓ EN EL CAMIÓN</span>';
+
+        return `
+          <div class="bg-[var(--background)] border ${idx === focusedItemIndex ? 'border-[var(--primary)]' : 'border-[var(--border)]'} rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="chk-${idx}" class="hit-label">
+                <input
+                  type="checkbox"
+                  id="chk-${idx}"
+                  class="checkbox-native"
+                  onchange="toggleCheckbox(${idx})"
+                />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-bold">${item.code}</span>
+                    <span class="font-bold text-sm">${item.name}</span>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${item.packDesc}</div>
+                </div>
+              </label>
+              ${statusBadge}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onclick="setItemStatus(${idx}, 'COMPLETE')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${item.status === 'COMPLETE' ? 'bg-emerald-600 text-white' : 'bg-[var(--card)] border border-[var(--border)]'}"
+                >
+                  ✓ Llegó Todo (${item.expectedBultos})
+                </button>
+                <button
+                  type="button"
+                  onclick="setItemStatus(${idx}, 'PARTIAL')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${item.status === 'PARTIAL' ? 'bg-amber-600 text-white' : 'bg-[var(--card)] border border-[var(--border)]'}"
+                >
+                  ⚠ Incompleto
+                </button>
+                <button
+                  type="button"
+                  onclick="setItemStatus(${idx}, 'MISSING')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${item.status === 'MISSING' ? 'bg-rose-600 text-white' : 'bg-[var(--card)] border border-[var(--border)]'}"
+                >
+                  ✕ No Llegó (0)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="adjustItemReceived(${idx}, -1)" class="w-8 h-8 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold text-xs">-1</button>
+                <div class="text-xs text-center min-w-28">
+                  <strong>${item.receivedBultos} / ${item.expectedBultos} bultos</strong>
+                  <div class="text-[var(--muted-foreground)]">(${totalUnits.toLocaleString('es-CL')} un.)</div>
+                </div>
+                <button type="button" onclick="adjustItemReceived(${idx}, 1)" class="w-8 h-8 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold text-xs">+1</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      items.forEach((item, idx) => {
+        const chk = document.getElementById(`chk-${idx}`);
+        if (!chk) return;
+        chk.checked = item.status === 'COMPLETE';
+        chk.indeterminate = item.status === 'PARTIAL';
+      });
+
+      document.getElementById('summary-ok').textContent = `${countOk} Completos`;
+      document.getElementById('summary-partial').textContent = `${countPartial} Incompletos`;
+      document.getElementById('summary-missing').textContent = `${countMissing} No Llegaron`;
+      document.getElementById('grand-total-units').textContent = `${grandTotalUnits.toLocaleString('es-CL')} unidades`;
+
+      const camItem = items[focusedItemIndex] || items[0];
+      document.getElementById('camera-code-badge').textContent = `CÓDIGO: ${camItem.code}`;
+      document.getElementById('cam-item-name').textContent = `ITEM: ${camItem.name}`;
+      document.getElementById('cam-item-pack').textContent = `EMBALAJE: ${camItem.packDesc}`;
+      document.getElementById('cam-item-progress').textContent =
+        `CONTEO ACTUAL: ${camItem.receivedBultos} de ${camItem.expectedBultos} bultos (${camItem.receivedBultos * camItem.unitsPerBulto} un.)`;
+
+      document.getElementById('camera-target-buttons').innerHTML = items.map((it, idx) => `
+        <button
+          type="button"
+          onclick="focusCameraItem(${idx})"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold ${
+            idx === focusedItemIndex
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'bg-[var(--background)] border border-[var(--border)]'
+          }"
+        >
+          ${it.code}
+        </button>
+      `).join('');
+
+      const missingOrPartial = items.filter(i => i.receivedBultos < i.expectedBultos);
+      const discBox = document.getElementById('discrepancy-box');
+      if (missingOrPartial.length === 0) {
+        discBox.innerHTML = `<div class="p-3 rounded-lg bg-emerald-500/15 text-emerald-500 font-semibold">Todo el camión cuadró sin faltantes.</div>`;
+      } else {
+        discBox.innerHTML = missingOrPartial.map(i => {
+          const missingBultos = i.expectedBultos - i.receivedBultos;
+          return `
+            <div class="p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-rose-500">${i.code} — ${i.name}</div>
+                <div class="text-[var(--foreground)]">Llegaron ${i.receivedBultos} de ${i.expectedBultos} bultos</div>
+              </div>
+              <div class="text-right font-bold text-rose-500">
+                -${missingBultos} bultos
+                <div class="font-normal">(-${missingBultos * i.unitsPerBulto} un.)</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('intake-toast');
+      document.getElementById('toast-message').textContent = msg;
+      if ("popover" in HTMLElement.prototype && typeof toast.showPopover === 'function') {
+        try { toast.showPopover(); } catch (e) {}
+      } else {
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToastFallback, 3200);
+    }
+
+    function hideToastFallback() {
+      const toast = document.getElementById('intake-toast');
+      if ("popover" in HTMLElement.prototype && typeof toast.hidePopover === 'function') {
+        try { toast.hidePopover(); } catch (e) {}
+      }
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
+

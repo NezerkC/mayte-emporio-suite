@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite de Demostraciones — Mayte Emporio</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p {
+      text-wrap: pretty;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col min-h-screen">
+
+  <!-- Barra de Navegación Unificada -->
+  <nav class="bg-[var(--card)] border-b border-[var(--border)] px-4 py-3 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold text-xs">
+          MAYTE EMPORIO
+        </span>
+        <h1 class="text-sm md:text-base font-bold">Suite Interactiva de Demostración (3 Vertical Slices)</h1>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button
+          id="tab-0"
+          onclick="switchDemo(0, 'demo-recepcion-camiones.html')"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        >
+          1. Recepción Camiones y Embalaje
+        </button>
+        <button
+          id="tab-1"
+          onclick="switchDemo(1, 'demo-revision-boletas-puerta.html')"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition"
+        >
+          2. Escáner Boletas en Puerta
+        </button>
+        <button
+          id="tab-2"
+          onclick="switchDemo(2, 'demo-catalogo-stock-telemetria.html')"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition"
+        >
+          3. Catálogo en Vivo + Radar Viral
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Visor de Demostración Activa -->
+  <main class="flex-1 flex flex-col">
+    <iframe
+      id="demo-frame"
+      src="demo-recepcion-camiones.html"
+      class="w-full flex-1 border-0"
+      style="min-height: calc(100vh - 64px);"
+      title="Visor de Demostración"
+    ></iframe>
+  </main>
+
+  <script>
+    function switchDemo(index, url) {
+      document.getElementById('demo-frame').src = url;
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`tab-${i}`);
+        if (i === index) {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

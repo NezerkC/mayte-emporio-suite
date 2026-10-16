@@ -1,0 +1,585 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo 3 — Catálogo con Carrito, Telemetría Batching y Ofertas (Mayte Emporio)</title>
+  <link rel="stylesheet" href="theme.css" />`n  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+
+  <div class="max-w-7xl mx-auto space-y-6">
+    <!-- Encabezado -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-500 text-xs font-semibold">
+          MEJORA /CRITIC: TELEMETRÍA CON BATCH BUFFER + EMISIÓN QR A PUERTA
+        </span>
+        <h1 class="text-xl font-bold mt-1">Catálogo con Carrito, Ofertas Dirigidas y Buffer Anti-Picos Virales</h1>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Los eventos de telemetría se agrupan en un buffer local antes de impactar PostgreSQL. Al finalizar el carrito, la boleta con fotos aparece en vivo en el teléfono del guardia (Demo 2).
+        </p>
+      </div>
+
+      <div class="flex gap-2 bg-[var(--background)] p-1.5 rounded-xl border border-[var(--border)]">
+        <button
+          id="btn-mode-retail"
+          onclick="setBuyerMode('RETAIL')"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        >
+          Cliente Detalle (Unidad)
+        </button>
+        <button
+          id="btn-mode-wholesale"
+          onclick="setBuyerMode('WHOLESALE')"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold text-[var(--muted-foreground)] transition"
+        >
+          Comerciante Regiones (Por Bulto)
+        </button>
+      </div>
+    </header>
+
+    <!-- Banner Dinámico de Oferta Personalizada -->
+    <section
+      id="smart-offer-banner"
+      class="bg-amber-500/15 border-2 border-amber-500 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4"
+    >
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-500 text-black text-xs font-extrabold">
+            🔥 OFERTA AUTOMÁTICA (CAPA DE DOMINIO HEXAGONAL)
+          </span>
+          <span id="offer-trigger-reason" class="text-xs font-mono text-[var(--muted-foreground)]">
+            Regla: Alta demanda en Cobertores
+          </span>
+        </div>
+        <h2 id="offer-title" class="text-base font-extrabold">
+          ¡Lleva 2 Cobertores Chiporro con 15% de Descuento Inmediato en tu Carrito!
+        </h2>
+        <p id="offer-desc" class="text-xs text-[var(--foreground)]">
+          Regla comercial desacoplada de SQL para que puedas cambiar porcentajes sin correr migraciones.
+        </p>
+      </div>
+      <button
+        type="button"
+        id="offer-cta-btn"
+        onclick="applyTriggeredOffer()"
+        class="px-4 py-2.5 rounded-xl bg-amber-500 text-black font-extrabold text-xs shadow-sm hover:opacity-95 transition"
+      >
+        Aplicar Oferta al Carrito
+      </button>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Columna Izquierda (7 cols): Catálogo -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold">Catálogo Sincronizado con Andén de Descarga</h2>
+          <input
+            type="search"
+            oninput="searchCatalog(this.value)"
+            placeholder="Buscar producto (ej. termo, freidora, estufa)..."
+            class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs w-full sm:w-64"
+          />
+        </div>
+
+        <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Columna Derecha (5 cols): Carrito + Batch Buffer de Telemetría -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <div>
+              <h2 class="text-base font-bold">🛒 Carrito de Compras (Genera Boleta para Demo 2)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Al confirmar, la boleta con fotos se envía directo al escáner del guardia
+              </p>
+            </div>
+            <span id="cart-badge-count" class="px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+              0 ítems
+            </span>
+          </div>
+
+          <div id="cart-items-container" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+
+          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Descuento por Oferta Dirigida:</span>
+              <strong id="cart-discount-label" class="text-emerald-500">-$0</strong>
+            </div>
+            <div class="flex justify-between text-base font-extrabold">
+              <span>Total a Pagar:</span>
+              <span id="cart-total-label">$0</span>
+            </div>
+            <button
+              type="button"
+              onclick="checkoutCart()"
+              class="w-full py-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shadow-sm"
+            >
+              Emitir Boleta QR y Enviar al Guardia en Puerta (Demo 2)
+            </button>
+            <div id="checkout-feedback" class="hidden p-2.5 rounded-lg bg-emerald-500/15 text-emerald-500 text-xs font-bold text-center"></div>
+          </div>
+        </div>
+
+        <!-- Buffer de Telemetría por Lotes (Mejora /critic) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold">📊 Telemetría con Batching (Anti-Colapso DB)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Agrupa de a 4 eventos en memoria antes de hacer <code class="font-mono">INSERT</code> masivo
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="flushTelemetryBatch()"
+              id="batch-status-btn"
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-mono font-bold"
+            >
+              Buffer: 0/4 (Flush)
+            </button>
+          </div>
+
+          <div id="interest-ranking-list" class="space-y-2"></div>
+
+          <div class="pt-2 border-t border-[var(--border)]">
+            <div class="text-xs font-bold mb-1.5">Lotes Persistidos vs. En Cola:</div>
+            <div id="live-events-feed" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let buyerMode = 'RETAIL';
+    let telemetryBufferQueue = [];
+    const BATCH_THRESHOLD = 4;
+
+    let activeOffer = {
+      productId: 'COB-2PL',
+      discountPct: 15,
+      applied: false,
+      title: '¡Lleva 2 Cobertores Chiporro con 15% de Descuento Inmediato!',
+      desc: 'Detectamos que estás armando tu pedido. Aprovecha el descuento antes de pasar por caja.',
+      reason: 'Interés alto en Cobertor Chiporro'
+    };
+
+    const defaultSvg = `
+      <svg viewBox="0 0 200 110" class="w-full h-28 rounded-lg bg-amber-950/30 p-2">
+        <rect x="35" y="18" width="130" height="74" rx="10" fill="#d97706" stroke="#fbbf24" stroke-width="3"/>
+        <text x="100" y="60" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">FOTO TOMADA EN ANDÉN</text>
+      </svg>
+    `;
+
+    const catalogData = [
+      {
+        id: 'COB-2PL',
+        name: 'Cobertor Chiporro 2 Plazas',
+        retailPrice: 12990,
+        wholesalePrice: 8500,
+        unitsPerBulto: 20,
+        stockBultos: 42,
+        views: 18,
+        cartAdds: 7,
+        cartRemovals: 1,
+        svg: `
+          <svg viewBox="0 0 200 110" class="w-full h-28 rounded-lg bg-sky-950/30 p-2">
+            <rect x="25" y="15" width="150" height="80" rx="12" fill="#0284c7" stroke="#38bdf8" stroke-width="3"/>
+            <rect x="55" y="38" width="90" height="32" rx="6" fill="#ffffff"/>
+            <text x="100" y="58" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">CHIPORRO 2PL</text>
+          </svg>
+        `
+      },
+      {
+        id: 'TER-009',
+        name: 'Set Termo Acero 1L + 3 Tazas',
+        retailPrice: 4990,
+        wholesalePrice: 2990,
+        unitsPerBulto: 50,
+        stockBultos: 65,
+        views: 24,
+        cartAdds: 11,
+        cartRemovals: 2,
+        svg: `
+          <svg viewBox="0 0 200 110" class="w-full h-28 rounded-lg bg-amber-950/30 p-2">
+            <rect x="65" y="10" width="36" height="90" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+            <rect x="112" y="35" width="28" height="28" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="112" y="68" width="28" height="28" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'FRE-55L',
+        name: 'Freidora de Aire Digital 5.5L',
+        retailPrice: 39990,
+        wholesalePrice: 26500,
+        unitsPerBulto: 4,
+        stockBultos: 19,
+        views: 15,
+        cartAdds: 4,
+        cartRemovals: 3,
+        svg: `
+          <svg viewBox="0 0 200 110" class="w-full h-28 rounded-lg bg-rose-950/30 p-2">
+            <rect x="55" y="10" width="90" height="90" rx="18" fill="#111827" stroke="#f43f5e" stroke-width="3"/>
+            <circle cx="100" cy="36" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="68" y="55" width="64" height="34" rx="8" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'BAZ-410',
+        name: 'Set 12 Contenedores Herméticos',
+        retailPrice: 7990,
+        wholesalePrice: 5200,
+        unitsPerBulto: 24,
+        stockBultos: 31,
+        views: 9,
+        cartAdds: 3,
+        cartRemovals: 0,
+        svg: `
+          <svg viewBox="0 0 200 110" class="w-full h-28 rounded-lg bg-emerald-950/30 p-2">
+            <rect x="35" y="20" width="130" height="70" rx="8" fill="#059669" stroke="#34d399" stroke-width="3"/>
+            <rect x="55" y="40" width="90" height="32" rx="4" fill="#ecfdf5"/>
+            <text x="100" y="60" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">SET 12 HERMÉTICOS</text>
+          </svg>
+        `
+      }
+    ];
+
+    // Cargar productos bautizados en Demo 1 desde localStorage
+    function loadBaptizedFromDemo1() {
+      try {
+        const baptized = JSON.parse(localStorage.getItem('mayte_baptized_items') || '[]');
+        baptized.forEach(b => {
+          if (!catalogData.some(c => c.id === b.id)) {
+            catalogData.unshift({
+              id: b.id,
+              name: b.name,
+              retailPrice: b.retailPrice,
+              wholesalePrice: b.wholesalePrice,
+              unitsPerBulto: b.unitsPerBulto,
+              stockBultos: b.stockBultos,
+              views: 5,
+              cartAdds: 2,
+              cartRemovals: 0,
+              svg: defaultSvg
+            });
+          }
+        });
+      } catch (e) {}
+    }
+
+    const cart = [
+      { productId: 'COB-2PL', qty: 1 },
+      { productId: 'TER-009', qty: 2 }
+    ];
+
+    const persistedBatches = [
+      { time: '10:15:02', status: 'FLUSHED_TO_DB', text: 'Lote de 4 eventos insertado en customer_interest_events' }
+    ];
+
+    function setBuyerMode(mode) {
+      buyerMode = mode;
+      document.getElementById('btn-mode-retail').className = mode === 'RETAIL'
+        ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+        : 'px-3.5 py-2 rounded-lg text-xs font-bold text-[var(--muted-foreground)] transition';
+      document.getElementById('btn-mode-wholesale').className = mode === 'WHOLESALE'
+        ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+        : 'px-3.5 py-2 rounded-lg text-xs font-bold text-[var(--muted-foreground)] transition';
+
+      queueTelemetryEvent('SEGMENT_SWITCH', mode === 'WHOLESALE' ? 'Vista Mayorista por Bulto' : 'Vista Detalle');
+      renderAll();
+    }
+
+    function viewProductInterest(productId) {
+      const p = catalogData.find(x => x.id === productId);
+      if (!p) return;
+      p.views += 1;
+      queueTelemetryEvent('VIEW_PRODUCT', `Miró detalles de ${p.name}`);
+
+      activeOffer = {
+        productId: p.id,
+        discountPct: 15,
+        applied: false,
+        title: `¡Vimos que te interesa ${p.name}! Llévalo hoy con 15% OFF`,
+        desc: `Oferta disparada en tiempo real al superar umbral de vistas en ${p.id}.`,
+        reason: `Trigger: ${p.views} vistas en ${p.id}`
+      };
+      renderAll();
+    }
+
+    function addToCart(productId) {
+      const p = catalogData.find(x => x.id === productId);
+      if (!p) return;
+      p.cartAdds += 1;
+
+      const existing = cart.find(c => c.productId === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ productId, qty: 1 });
+
+      queueTelemetryEvent('ADD_TO_CART', `Agregó ${p.name} al carrito`);
+      renderAll();
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+      const p = catalogData.find(x => x.id === productId);
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+        p.cartRemovals += 1;
+        queueTelemetryEvent('CART_ABANDON', `Quitó ${p.name} del carrito (Alerta de Abandono)`);
+
+        activeOffer = {
+          productId: p.id,
+          discountPct: 20,
+          applied: false,
+          title: `¡Espera! No te quedes sin tu ${p.name}: 20% OFF de rescate inmediato`,
+          desc: `El motor detectó abandono de carrito en ${p.id} y activó descuento de retención.`,
+          reason: `Trigger: Abandono de carrito en ${p.id}`
+        };
+      } else {
+        queueTelemetryEvent('CART_QTY', `Ajustó ${p.name} a ${cart[idx].qty}`);
+      }
+      renderAll();
+    }
+
+    function applyTriggeredOffer() {
+      const targetId = activeOffer.productId;
+      if (!cart.some(c => c.productId === targetId)) {
+        cart.push({ productId: targetId, qty: 1 });
+      }
+      activeOffer.applied = true;
+      queueTelemetryEvent('OFFER_ACCEPTED', `Aceptó oferta ${activeOffer.discountPct}% OFF en ${targetId}`);
+      renderAll();
+    }
+
+    function searchCatalog(query) {
+      if (query.trim().length >= 3) {
+        queueTelemetryEvent('SEARCH', `Buscó "${query.trim()}"`);
+      }
+      renderCatalogGrid(query.trim().toLowerCase());
+    }
+
+    function queueTelemetryEvent(type, text) {
+      const now = new Date().toTimeString().slice(0, 8);
+      telemetryBufferQueue.push({ time: now, type, text });
+      if (telemetryBufferQueue.length >= BATCH_THRESHOLD) {
+        flushTelemetryBatch();
+      } else {
+        renderAll();
+      }
+    }
+
+    function flushTelemetryBatch() {
+      if (telemetryBufferQueue.length === 0) return;
+      const count = telemetryBufferQueue.length;
+      const sample = telemetryBufferQueue.map(e => e.type).join(', ');
+      const now = new Date().toTimeString().slice(0, 8);
+      persistedBatches.unshift({
+        time: now,
+        status: 'BATCH_COMMITTED',
+        text: `Flush en bloque de ${count} eventos (${sample}) -> 1 solo INSERT en PostgreSQL`
+      });
+      telemetryBufferQueue = [];
+      renderAll();
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) return;
+      const folioNum = Math.floor(89000 + Math.random() * 999);
+      let total = 0;
+
+      const receiptItems = cart.map(item => {
+        const p = catalogData.find(x => x.id === item.productId);
+        const unitCost = buyerMode === 'WHOLESALE' ? p.wholesalePrice * p.unitsPerBulto : p.retailPrice;
+        const line = unitCost * item.qty;
+        total += line;
+        return {
+          id: p.id,
+          name: p.name,
+          qtyPaid: `${item.qty} ${buyerMode === 'WHOLESALE' ? 'Bultos' : 'Unidades'}`,
+          price: `$${line.toLocaleString('es-CL')}`,
+          svg: p.svg
+        };
+      });
+
+      try {
+        localStorage.setItem('mayte_latest_checkout_receipt', JSON.stringify({
+          folio: `Boleta #${folioNum} — Creada desde el Carrito (Demo 3)`,
+          subtitle: `Sincronizada en vivo desde el catálogo (${buyerMode === 'WHOLESALE' ? 'Mayorista' : 'Detalle'})`,
+          totalPaid: `$${total.toLocaleString('es-CL')}`,
+          paidItems: receiptItems
+        }));
+      } catch (e) {}
+
+      flushTelemetryBatch();
+      const fb = document.getElementById('checkout-feedback');
+      fb.textContent = `✓ Boleta #${folioNum} generada. Abre la Demo 2 (Escáner Boletas en Puerta) para verla con sus fotos.`;
+      fb.classList.remove('hidden');
+    }
+
+    function renderCatalogGrid(filterText = '') {
+      const grid = document.getElementById('catalog-products-grid');
+      const filtered = catalogData.filter(p =>
+        p.name.toLowerCase().includes(filterText) || p.id.toLowerCase().includes(filterText)
+      );
+
+      grid.innerHTML = filtered.map(p => {
+        const unitPrice = buyerMode === 'WHOLESALE' ? p.wholesalePrice * p.unitsPerBulto : p.retailPrice;
+        const unitLabel = buyerMode === 'WHOLESALE'
+          ? `Bulto (${p.unitsPerBulto} un.): $${unitPrice.toLocaleString('es-CL')}`
+          : `Precio Detalle: $${unitPrice.toLocaleString('es-CL')} c/u`;
+
+        return `
+          <article class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              ${p.svg}
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">${p.id}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 text-xs font-bold">
+                  Stock: ${p.stockBultos} bultos
+                </span>
+              </div>
+              <h3 class="text-sm font-bold">${p.name}</h3>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${unitLabel}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onclick="viewProductInterest('${p.id}')"
+                class="py-2 px-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold"
+              >
+                👁 Me Interesa
+              </button>
+              <button
+                type="button"
+                onclick="addToCart('${p.id}')"
+                class="py-2 px-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold"
+              >
+                + Al Carrito
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      loadBaptizedFromDemo1();
+      renderCatalogGrid(document.querySelector('input[type="search"]')?.value?.toLowerCase() || '');
+
+      document.getElementById('offer-trigger-reason').textContent = activeOffer.reason;
+      document.getElementById('offer-title').textContent = activeOffer.title;
+      document.getElementById('offer-desc').textContent = activeOffer.desc;
+      const ctaBtn = document.getElementById('offer-cta-btn');
+      if (activeOffer.applied) {
+        ctaBtn.textContent = '✓ Descuento Aplicado en tu Carrito';
+        ctaBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs';
+      } else {
+        ctaBtn.textContent = `Aplicar ${activeOffer.discountPct}% OFF al Carrito`;
+        ctaBtn.className = 'px-4 py-2.5 rounded-xl bg-amber-500 text-black font-extrabold text-xs shadow-sm hover:opacity-95 transition';
+      }
+
+      document.getElementById('batch-status-btn').textContent =
+        `Buffer: ${telemetryBufferQueue.length}/${BATCH_THRESHOLD} (Flush)`;
+
+      const cartContainer = document.getElementById('cart-items-container');
+      let subtotal = 0, discountAmount = 0, totalItems = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] text-center">Carrito vacío.</div>`;
+      } else {
+        cartContainer.innerHTML = cart.map(item => {
+          const p = catalogData.find(x => x.id === item.productId) || catalogData[0];
+          const unitCost = buyerMode === 'WHOLESALE' ? p.wholesalePrice * p.unitsPerBulto : p.retailPrice;
+          const lineTotal = unitCost * item.qty;
+          subtotal += lineTotal;
+          totalItems += item.qty;
+
+          if (activeOffer.applied && activeOffer.productId === p.id) {
+            discountAmount += Math.round(lineTotal * (activeOffer.discountPct / 100));
+          }
+
+          return `
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-xs">${p.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">
+                  ${item.qty} × $${unitCost.toLocaleString('es-CL')} = <strong>$${lineTotal.toLocaleString('es-CL')}</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeCartQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-500 font-bold text-xs">-</button>
+                <span class="text-xs font-bold px-1">${item.qty}</span>
+                <button type="button" onclick="changeCartQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold text-xs">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cart-badge-count').textContent = `${totalItems} ítems`;
+      document.getElementById('cart-discount-label').textContent = `-$${discountAmount.toLocaleString('es-CL')}`;
+      document.getElementById('cart-total-label').textContent = `$${(subtotal - discountAmount).toLocaleString('es-CL')}`;
+
+      const sortedByIntent = [...catalogData].sort((a, b) =>
+        (b.views + b.cartAdds * 3 + b.cartRemovals * 2) - (a.views + a.cartAdds * 3 + a.cartRemovals * 2)
+      );
+
+      document.getElementById('interest-ranking-list').innerHTML = sortedByIntent.map(p => `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 text-xs flex items-center justify-between">
+          <div>
+            <span class="font-bold">${p.name}</span>
+            <div class="text-[var(--muted-foreground)]">
+              👁 ${p.views} vistas | 🛒 ${p.cartAdds} en carrito | ⚠ ${p.cartRemovals} abandonos
+            </div>
+          </div>
+          <span class="px-2 py-1 rounded bg-sky-500/15 text-sky-500 font-bold">
+            Score: ${p.views + p.cartAdds * 3}
+          </span>
+        </div>
+      `).join('');
+
+      const pendingHtml = telemetryBufferQueue.map(ev => `
+        <div class="p-2 rounded bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono font-bold text-amber-500">[EN BUFFER: ${ev.type}]</span>
+            <span class="ml-1">${ev.text}</span>
+          </div>
+          <span class="font-mono text-[var(--muted-foreground)]">${ev.time}</span>
+        </div>
+      `).join('');
+
+      const persistedHtml = persistedBatches.map(b => `
+        <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono font-bold text-emerald-500">[${b.status}]</span>
+            <span class="ml-1">${b.text}</span>
+          </div>
+          <span class="font-mono text-[var(--muted-foreground)]">${b.time}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('live-events-feed').innerHTML = pendingHtml + persistedHtml;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
+

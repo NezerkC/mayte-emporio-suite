@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #f8fafc;
+  --bg-dark: #090d16;
+  --card-light: #ffffff;
+  --card-dark: #111827;
+  --fg-light: #0f172a;
+  --fg-dark: #f8fafc;
+  --muted-light: #64748b;
+  --muted-dark: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-dark: #1e293b;
+  --primary-light: #dc2626;
+  --primary-dark: #ef4444;
+  --primary-fg-light: #ffffff;
+  --primary-fg-dark: #ffffff;
+  --secondary-light: #f1f5f9;
+  --secondary-dark: #1e293b;
+  --secondary-fg-light: #0f172a;
+  --secondary-fg-dark: #f1f5f9;
+
+  --background: var(--bg-light);
+  --card: var(--card-light);
+  --foreground: var(--fg-light);
+  --muted-foreground: var(--muted-light);
+  --border: var(--border-light);
+  --primary: var(--primary-light);
+  --primary-foreground: var(--primary-fg-light);
+  --secondary: var(--secondary-light);
+  --secondary-foreground: var(--secondary-fg-light);
+
+  /* MANDATORY: Fallback for browsers without light-dark support */
+  @media (prefers-color-scheme: dark) {
+    --background: var(--bg-dark);
+    --card: var(--card-dark);
+    --foreground: var(--fg-dark);
+    --muted-foreground: var(--muted-dark);
+    --border: var(--border-dark);
+    --primary: var(--primary-dark);
+    --primary-foreground: var(--primary-fg-dark);
+    --secondary: var(--secondary-dark);
+    --secondary-foreground: var(--secondary-fg-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --background: light-dark(var(--bg-light), var(--bg-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --foreground: light-dark(var(--fg-light), var(--fg-dark));
+    --muted-foreground: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --primary: light-dark(var(--primary-light), var(--primary-dark));
+    --primary-foreground: light-dark(var(--primary-fg-light), var(--primary-fg-dark));
+    --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+    --secondary-foreground: light-dark(var(--secondary-fg-light), var(--secondary-fg-dark));
+  }
+}

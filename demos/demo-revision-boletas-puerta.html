@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo 2 — Verificador Visual con Fotos de Boleta en Puerta (Mayte Emporio)</title>
+  <link rel="stylesheet" href="theme.css" />`n  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .checkbox-native {
+      accent-color: #16a34a;
+      inline-size: 1.35em;
+      aspect-ratio: 1;
+      margin: 0;
+      cursor: pointer;
+    }
+    .hit-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-500 text-xs font-semibold">
+          MEJORA /CRITIC: CONECTADO A PRE-BOLETA QR DE PASILLO/CARRITO Y FOTO DE ANDÉN
+        </span>
+        <h1 class="text-xl font-bold mt-1">Lector de Boletas con Fotos de Productos (Detector de Artículos No Pagados)</h1>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Resuelve la limitación de las máquinas de tarjeta tradicionales leyendo el QR generado en el pasillo/carrito y mostrando las fotos tomadas al descargar el camión.
+        </p>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3" id="case-selector"></section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Columna Izquierda (7 cols): FOTOS GRANDES DE LO PAGADO -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-base font-bold">1. Fotos en el Teléfono del Guardia (Lo que SÍ Pagó)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Solo estos productos con foto están autorizados a salir
+            </p>
+          </div>
+          <span id="receipt-status-pill" class="px-2.5 py-1 rounded text-xs font-bold"></span>
+        </div>
+
+        <div id="paid-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Columna Derecha (5 cols): Inspección Física de Bolsa/Carro -->
+      <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+        <div class="border-b border-[var(--border)] pb-3">
+          <h2 class="text-base font-bold">2. Lo que el Cliente Lleva Físicamente en la Bolsa / Carro</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Contraste visual inmediato contra las fotos de la pantalla:
+          </p>
+        </div>
+
+        <div id="bag-inspection-list" class="space-y-3"></div>
+
+        <div id="guard-decision-box" class="pt-3 border-t border-[var(--border)] space-y-2"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const productSVGs = {
+      cobertor: `
+        <svg viewBox="0 0 200 140" class="w-full h-36 rounded-lg bg-sky-950/30 p-2">
+          <rect x="20" y="20" width="160" height="100" rx="14" fill="#0284c7" stroke="#38bdf8" stroke-width="4"/>
+          <path d="M20 55 H180 M20 85 H180" stroke="#bae6fd" stroke-width="3" stroke-dasharray="6 4"/>
+          <rect x="55" y="38" width="90" height="34" rx="6" fill="#ffffff"/>
+          <text x="100" y="59" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">CHIPORRO 2PL</text>
+        </svg>
+      `,
+      termo: `
+        <svg viewBox="0 0 200 140" class="w-full h-36 rounded-lg bg-amber-950/30 p-2">
+          <rect x="55" y="15" width="42" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="65" y="6" width="22" height="12" rx="4" fill="#f59e0b"/>
+          <rect x="112" y="45" width="32" height="34" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="112" y="88" width="32" height="34" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="76" y="75" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">1 LITRO</text>
+        </svg>
+      `,
+      freidora: `
+        <svg viewBox="0 0 200 140" class="w-full h-36 rounded-lg bg-rose-950/30 p-2">
+          <rect x="48" y="14" width="104" height="112" rx="22" fill="#111827" stroke="#f43f5e" stroke-width="3"/>
+          <circle cx="100" cy="44" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="100" y="48" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">200°</text>
+          <rect x="62" y="68" width="76" height="44" rx="10" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+          <rect x="94" y="76" width="12" height="28" rx="4" fill="#f43f5e"/>
+        </svg>
+      `,
+      contenedores: `
+        <svg viewBox="0 0 200 140" class="w-full h-36 rounded-lg bg-emerald-950/30 p-2">
+          <rect x="28" y="25" width="144" height="90" rx="8" fill="#b45309" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="28" y1="50" x2="172" y2="50" stroke="#fde68a" stroke-width="3"/>
+          <rect x="50" y="62" width="100" height="36" rx="4" fill="#fef3c7"/>
+          <text x="100" y="84" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">CAJA MÁSTER 120u</text>
+        </svg>
+      `
+    };
+
+    const scenarios = [
+      {
+        folio: 'Boleta #88412 — Cliente con Producto Escondido Sin Pagar',
+        subtitle: 'Pagó 2 productos en caja, pero en la bolsa lleva una Freidora de Aire que NO pagó',
+        totalPaid: '$30.970',
+        status: 'ALERT_UNPAID_ITEM',
+        paidItems: [
+          {
+            id: 'p1',
+            name: 'Cobertor Chiporro 2 Plazas (Azul)',
+            qtyPaid: '1 Unidad',
+            price: '$12.990',
+            svg: productSVGs.cobertor,
+            checkedByGuard: true
+          },
+          {
+            id: 'p2',
+            name: 'Set Termo Acero 1L + 3 Tazas',
+            qtyPaid: '3 Cajas',
+            price: '$14.970',
+            svg: productSVGs.termo,
+            checkedByGuard: true
+          }
+        ],
+        physicalBagItems: [
+          {
+            name: '1x Cobertor Chiporro 2 Plazas (Azul)',
+            inReceipt: true,
+            note: 'Coincide con la Foto #1 de la boleta'
+          },
+          {
+            name: '3x Set Termo Acero 1L + 3 Tazas',
+            inReceipt: true,
+            note: 'Coincide con la Foto #2 de la boleta'
+          },
+          {
+            name: '1x Freidora de Aire Digital 5.5L ($39.990)',
+            inReceipt: false,
+            svg: productSVGs.freidora,
+            note: 'NO APARECE EN LAS FOTOS DE LA BOLETA — Artículo no pagado'
+          }
+        ]
+      },
+      {
+        folio: 'Boleta #88419 — Cliente Todo en Regla (Salida Rápida)',
+        subtitle: 'Lo que lleva en la bolsa coincide 100% con las fotos de su boleta',
+        totalPaid: '$195.000',
+        status: 'ALL_OK',
+        paidItems: [
+          {
+            id: 'p3',
+            name: 'Bulto Cerrado Contenedores Herméticos',
+            qtyPaid: '2 Bultos (Master Carton)',
+            price: '$195.000',
+            svg: productSVGs.contenedores,
+            checkedByGuard: true
+          }
+        ],
+        physicalBagItems: [
+          {
+            name: '2x Cajas Máster Contenedores Herméticos',
+            inReceipt: true,
+            note: 'Coincide exactamente con la Foto #1 de la boleta'
+          }
+        ]
+      },
+      {
+        folio: 'Boleta #88390 — Intento de "Carrusel" (Boleta Repetida)',
+        subtitle: 'Intenta volver a salir con una boleta que ya fue validada hace 25 minutos',
+        totalPaid: '$25.980',
+        status: 'REUSED_RECEIPT',
+        paidItems: [
+          {
+            id: 'p4',
+            name: 'Cobertor Chiporro 2 Plazas (Azul)',
+            qtyPaid: '2 Unidades',
+            price: '$25.980',
+            svg: productSVGs.cobertor,
+            checkedByGuard: false
+          }
+        ],
+        physicalBagItems: [
+          {
+            name: '2x Cobertor Chiporro 2 Plazas',
+            inReceipt: false,
+            note: 'BOLETA QUEMADA HACE 25 MINUTOS — Intento de retirar mercadería por segunda vez'
+          }
+        ]
+      }
+    ];
+
+    function syncFromDemo3Cart() {
+      try {
+        const raw = localStorage.getItem('mayte_latest_checkout_receipt');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!scenarios.some(s => s.folio === parsed.folio)) {
+          scenarios.unshift({
+            folio: parsed.folio,
+            subtitle: parsed.subtitle,
+            totalPaid: parsed.totalPaid,
+            status: 'ALL_OK',
+            paidItems: parsed.paidItems.map(i => ({ ...i, checkedByGuard: true })),
+            physicalBagItems: parsed.paidItems.map(i => ({
+              name: `${i.qtyPaid} — ${i.name}`,
+              inReceipt: true,
+              note: 'Coincide con la foto generada desde el carrito en Demo 3'
+            }))
+          });
+        }
+      } catch (e) {}
+    }
+
+    let activeCaseIndex = 0;
+
+    function selectScenario(idx) {
+      activeCaseIndex = idx;
+      renderAll();
+    }
+
+    function toggleGuardCheck(itemIdx) {
+      const item = scenarios[activeCaseIndex].paidItems[itemIdx];
+      item.checkedByGuard = !item.checkedByGuard;
+      renderAll();
+    }
+
+    function renderAll() {
+      syncFromDemo3Cart();
+      const sc = scenarios[activeCaseIndex];
+
+      document.getElementById('case-selector').innerHTML = scenarios.slice(0, 3).map((s, idx) => `
+        <button
+          type="button"
+          onclick="selectScenario(${idx})"
+          class="p-4 rounded-xl border text-left transition space-y-1 ${
+            idx === activeCaseIndex
+              ? 'border-[var(--primary)] bg-[var(--card)] shadow-sm'
+              : 'border-[var(--border)] bg-[var(--card)] opacity-75 hover:opacity-100'
+          }"
+        >
+          <div class="font-bold text-sm">${s.folio}</div>
+          <p class="text-xs text-[var(--muted-foreground)]">${s.subtitle}</p>
+        </button>
+      `).join('');
+
+      const pill = document.getElementById('receipt-status-pill');
+      if (sc.status === 'ALERT_UNPAID_ITEM') {
+        pill.className = 'px-2.5 py-1 rounded text-xs font-bold bg-amber-500/15 text-amber-500';
+        pill.textContent = `Total Pagado: ${sc.totalPaid} — Revisar Fotos`;
+      } else if (sc.status === 'ALL_OK') {
+        pill.className = 'px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/15 text-emerald-500';
+        pill.textContent = `Total Pagado: ${sc.totalPaid} — Boleta Válida`;
+      } else {
+        pill.className = 'px-2.5 py-1 rounded text-xs font-bold bg-rose-500/15 text-rose-500';
+        pill.textContent = 'BLOQUEADA — BOLETA YA USADA ANTES';
+      }
+
+      document.getElementById('paid-photos-grid').innerHTML = sc.paidItems.map((item, idx) => `
+        <article class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="relative">
+              ${item.svg}
+              <span class="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold shadow">
+                PAGADO: ${item.qtyPaid}
+              </span>
+            </div>
+            <h3 class="font-bold text-sm">${item.name}</h3>
+            <div class="text-xs text-[var(--muted-foreground)]">Valor en boleta: <strong>${item.price}</strong></div>
+          </div>
+
+          <label class="hit-label pt-2 border-t border-[var(--border)] text-xs font-bold">
+            <input
+              type="checkbox"
+              class="checkbox-native"
+              ${item.checkedByGuard ? 'checked' : ''}
+              onchange="toggleGuardCheck(${idx})"
+            />
+            <span>Foto verificada en bolsa</span>
+          </label>
+        </article>
+      `).join('');
+
+      document.getElementById('bag-inspection-list').innerHTML = sc.physicalBagItems.map(bagItem => {
+        if (bagItem.inReceipt) {
+          return `
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-emerald-500">✓ ${bagItem.name}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500">PAGADO OK</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${bagItem.note}</p>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="p-4 rounded-xl bg-rose-500/15 border-2 border-rose-500 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm text-rose-500">🚨 ${bagItem.name}</span>
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-rose-600 text-white">NO PAGADO</span>
+              </div>
+              ${bagItem.svg ? `<div class="my-2">${bagItem.svg}</div>` : ''}
+              <p class="text-xs font-semibold text-[var(--foreground)]">${bagItem.note}</p>
+            </div>
+          `;
+        }
+      }).join('');
+
+      const decisionBox = document.getElementById('guard-decision-box');
+      if (sc.status === 'ALL_OK') {
+        decisionBox.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/15 text-emerald-500 text-xs font-bold text-center">Todas las fotos coinciden con la bolsa. Salida autorizada.</div>`;
+      } else {
+        decisionBox.innerHTML = `<div class="p-3 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold text-center">Retener salida: artículo en bolsa no figura en las fotos pagadas.</div>`;
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
+
