@@ -1,0 +1,63 @@
+{
+  "wholesale-white-marble-gold.webp": {
+    "dominant": [
+      {
+        "hex": "#b6b2a9",
+        "share": 0.1827,
+        "luminance": 0.6988
+      },
+      {
+        "hex": "#d1d0cc",
+        "share": 0.2681,
+        "luminance": 0.8154
+      },
+      {
+        "hex": "#dcdcda",
+        "share": 0.1682,
+        "luminance": 0.8622
+      },
+      {
+        "hex": "#e2e2de",
+        "share": 0.1119,
+        "luminance": 0.8851
+      },
+      {
+        "hex": "#e9e9e7",
+        "share": 0.137,
+        "luminance": 0.9132
+      },
+      {
+        "hex": "#efefee",
+        "share": 0.1322,
+        "luminance": 0.937
+      }
+    ],
+    "accents": [
+      {
+        "hex": "#92754e",
+        "share_of_accent_pixels": 0.2071,
+        "luminance": 0.472
+      },
+      {
+        "hex": "#b39666",
+        "share_of_accent_pixels": 0.2809,
+        "luminance": 0.5988
+      },
+      {
+        "hex": "#c6aa75",
+        "share_of_accent_pixels": 0.232,
+        "luminance": 0.675
+      },
+      {
+        "hex": "#d5b97e",
+        "share_of_accent_pixels": 0.163,
+        "luminance": 0.7321
+      },
+      {
+        "hex": "#e3c98b",
+        "share_of_accent_pixels": 0.117,
+        "luminance": 0.7924
+      }
+    ]
+  }
+}

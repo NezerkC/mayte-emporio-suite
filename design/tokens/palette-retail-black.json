@@ -1,0 +1,63 @@
+{
+  "retail-black-marble-gold.webp": {
+    "dominant": [
+      {
+        "hex": "#1d1f21",
+        "share": 0.212,
+        "luminance": 0.1205
+      },
+      {
+        "hex": "#262628",
+        "share": 0.2553,
+        "luminance": 0.1496
+      },
+      {
+        "hex": "#2c2e30",
+        "share": 0.1491,
+        "luminance": 0.1793
+      },
+      {
+        "hex": "#363534",
+        "share": 0.1187,
+        "luminance": 0.2084
+      },
+      {
+        "hex": "#41403f",
+        "share": 0.1868,
+        "luminance": 0.2515
+      },
+      {
+        "hex": "#84734c",
+        "share": 0.0781,
+        "luminance": 0.4541
+      }
+    ],
+    "accents": [
+      {
+        "hex": "#6d532e",
+        "share_of_accent_pixels": 0.2541,
+        "luminance": 0.3367
+      },
+      {
+        "hex": "#8f703a",
+        "share_of_accent_pixels": 0.2503,
+        "luminance": 0.4498
+      },
+      {
+        "hex": "#b9954d",
+        "share_of_accent_pixels": 0.2037,
+        "luminance": 0.5939
+      },
+      {
+        "hex": "#d9b562",
+        "share_of_accent_pixels": 0.1722,
+        "luminance": 0.7163
+      },
+      {
+        "hex": "#efd680",
+        "share_of_accent_pixels": 0.1197,
+        "luminance": 0.8357
+      }
+    ]
+  }
+}

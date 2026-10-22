@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 560" width="380" height="560">
+
+  <defs>
+    <!-- Organic Marble Stone Turbulences -->
+    <filter id="darkMarbleTexture" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.009" numOctaves="6" seed="101" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0.18 0 0 0 0.04
+        0 0.20 0 0 0.05
+        0 0 0.24 0 0.07
+        0 0 0 1 0" in="noise" result="tintedNoise" />
+      <feBlend mode="overlay" in="SourceGraphic" in2="tintedNoise" />
+    </filter>
+
+    <filter id="whiteMarbleTexture" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="5" seed="202" result="smoke" />
+      <feColorMatrix type="matrix" values="
+        0.55 0 0 0 0.65
+        0 0.58 0 0 0.68
+        0 0 0.62 0 0.72
+        0 0 0 0.85 0" in="smoke" result="veinCloud" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="veinCloud" />
+    </filter>
+
+    <!-- Granular Gold Leaf / Molten Solder Sparkle Filter -->
+    <filter id="goldLeafSparkle" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.18" numOctaves="4" seed="303" result="granule" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 0.85 0 0 0
+        0 0 0.40 0 0
+        0 0 0 1.5 0" in="granule" result="goldNoise" />
+      <feSpecularLighting in="granule" surfaceScale="2.8" specularConstant="1.6" specularExponent="22" lighting-color="#fff8db" result="specLight">
+        <fePointLight x="720" y="200" z="240" />
+      </feSpecularLighting>
+      <feComposite in="SourceGraphic" in2="specLight" operator="arithmetic" k1="0" k2="1.0" k3="0.85" k4="0" result="litGold" />
+      <feBlend mode="screen" in="litGold" in2="goldNoise" />
+    </filter>
+
+    <!-- Drop Shadows for 3D Solder Overhang -->
+    <filter id="seamShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-3" dy="2" stdDeviation="4" flood-color="#020305" flood-opacity="0.85" />
+      <feDropShadow dx="3" dy="2" stdDeviation="3.5" flood-color="#1b1204" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="branchShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-1.5" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+
+    <!-- Gold Gradients -->
+    <linearGradient id="goldDeepBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#644211" />
+      <stop offset="30%" stop-color="#8c5f1c" />
+      <stop offset="65%" stop-color="#af812d" />
+      <stop offset="100%" stop-color="#5a370b" />
+    </linearGradient>
+
+    <linearGradient id="goldBodyShimmer" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#c99f3b" />
+      <stop offset="25%" stop-color="#e9c86a" />
+      <stop offset="50%" stop-color="#ffd878" />
+      <stop offset="75%" stop-color="#d6a943" />
+      <stop offset="100%" stop-color="#b08328" />
+    </linearGradient>
+
+    <linearGradient id="goldSpecularCrest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9df" />
+      <stop offset="35%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#fff2be" />
+      <stop offset="100%" stop-color="#f5d06d" />
+    </linearGradient>
+
+    <linearGradient id="darkStoneGradient" x1="0%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#0a0c10" />
+      <stop offset="35%" stop-color="#141820" />
+      <stop offset="70%" stop-color="#1d222b" />
+      <stop offset="100%" stop-color="#111419" />
+    </linearGradient>
+
+    <linearGradient id="whiteStoneGradient" x1="20%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfdfd" />
+      <stop offset="40%" stop-color="#f3f5f8" />
+      <stop offset="75%" stop-color="#e4e8ef" />
+      <stop offset="100%" stop-color="#d9dee7" />
+    </linearGradient>
+  </defs>
+
+
+  <clipPath id="cardClip">
+    <rect x="0" y="0" width="380" height="560" rx="24" ry="24" />
+  </clipPath>
+
+  <!-- CLIPPED STONE CARD BODY -->
+  <g clip-path="url(#cardClip)">
+    
+    <rect width="380" height="560" fill="url(#darkStoneGradient)" filter="url(#darkMarbleTexture)" />
+    <g id="card-corner-vein">
+      <path d="M 356.0,-10.7 L 353.6,7.4 L 348.7,28.1 L 350.5,43.7 L 355.1,57.1 L 350.3,63.2 L 346.2,70.0 L 340.3,74.9 L 329.1,90.2 L 346.4,108.0 L 356.0,123.2 L 368.1,132.0 L 374.7,135.7 L 377.6,143.2 L 377.3,157.7 L 382.0,171.3 L 385.3,180.7 L 394.7,177.3 L 391.4,167.9 L 387.2,156.2 L 387.5,141.7 L 382.5,129.5 L 373.7,123.7 L 363.4,116.5 L 354.1,101.6 L 338.9,87.8 L 347.3,82.1 L 353.9,76.5 L 358.8,68.5 L 365.1,57.5 L 360.2,41.5 L 358.6,29.0 L 363.4,9.3 L 366.0,-9.3 Z" fill="url(#goldBodyShimmer)" filter="url(#goldLeafSparkle)" />
+      <path d="M 358.3,-10.4 L 355.8,7.9 L 350.9,28.3 L 352.7,43.2 L 357.3,57.2 L 352.2,64.4 L 348.0,71.5 L 341.9,76.5 L 331.3,89.7 L 348.1,106.6 L 357.6,121.7 L 369.3,130.1 L 376.5,134.3 L 379.8,142.9 L 379.5,157.3 L 384.1,170.5 L 387.4,179.9 L 390.7,178.7 L 387.4,169.4 L 383.0,156.8 L 383.3,142.4 L 379.2,132.2 L 371.3,127.2 L 360.2,119.3 L 350.8,104.3 L 334.7,88.8 L 344.3,79.0 L 350.6,73.8 L 355.2,66.2 L 360.8,57.3 L 356.1,42.5 L 354.4,28.6 L 359.2,8.5 L 361.7,-9.9 Z" fill="url(#goldSpecularCrest)" />
+    </g>
+
+
+    <!-- Glassmorphic Content Panels (Drive-to-Store UI) -->
+    <!-- Product Image Placeholder Frame -->
+    <rect x="18" y="68" width="344" height="200" rx="16" fill="rgba(10, 14, 20, 0.35)" stroke="rgba(255, 255, 255, 0.12)" stroke-dasharray="4 4" />
+    <text x="190" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="rgba(240, 240, 240, 0.65)" letter-spacing="2" text-anchor="middle">FOTO DEL PRODUCTO</text>
+
+    <!-- Top Badge Row -->
+    <!-- In Stock Pill -->
+    <rect x="18" y="18" width="154" height="32" rx="16" fill="rgba(6, 40, 24, 0.75)" stroke="#10b981" stroke-width="1.2" />
+    <circle cx="32" cy="34" r="4.5" fill="#10b981" />
+    <text x="44" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#34d399" letter-spacing="0.5">EN STOCK EN TIENDA</text>
+
+    <!-- Aisle / Quantity Badge -->
+    <rect x="238" y="18" width="124" height="32" rx="16" fill="rgba(15, 20, 28, 0.75)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" />
+    <text x="300" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle">Pasillo 2 · 48 un.</text>
+
+    <!-- Product Details -->
+    <text x="20" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" fill="#e2c068" letter-spacing="1.5">SKU: MAYTE-9021 · LÍNEA HOGAR</text>
+    <text x="20" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#ffffff">Set Tazas Cerámica Marquina</text>
+
+    <!-- Dual Pricing Box (Frosted Acrylic) -->
+    <rect x="18" y="344" width="344" height="92" rx="14" fill="rgba(10, 14, 20, 0.65)" stroke="rgba(218, 175, 78, 0.3)" stroke-width="1" />
+    
+    <!-- Detalle Price -->
+    <text x="36" y="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="1">PRECIO DETALLE</text>
+    <text x="36" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff">$4.990</text>
+    <text x="36" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#64748b">c/u de 1 a 2 un.</text>
+
+    <!-- Mayorista Badge + Price -->
+    <rect x="204" y="358" width="76" height="18" rx="9" fill="rgba(218, 175, 78, 0.25)" stroke="rgba(218, 175, 78, 0.6)" stroke-width="0.8" />
+    <text x="242" y="371" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#f6d57b" letter-spacing="1" text-anchor="middle">MAYORISTA</text>
+    <text x="204" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#f6d57b">$3.290</text>
+    <text x="204" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#fcd34d">Desde 3 un. surtidas</text>
+
+    <!-- Verified Timestamp -->
+    <text x="190" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#cbd5e1" text-anchor="middle">✓ Stock y precio verificados hoy a las 11:30 hrs</text>
+
+    <!-- WhatsApp CTA Button -->
+    <rect x="18" y="480" width="344" height="54" rx="14" fill="url(#goldBodyShimmer)" filter="url(#branchShadow)" />
+    <text x="190" y="513" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" fill="#201504" letter-spacing="1" text-anchor="middle">APARTAR Y RETIRAR EN TIENDA</text>
+  </g>
+
+  <!-- Card Border -->
+  <rect x="1" y="1" width="378" height="558" rx="24" ry="24" fill="none" stroke="rgba(218, 175, 78, 0.45)" stroke-width="1.8" />
+</svg>
