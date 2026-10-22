@@ -10,3 +10,4 @@ the product; the look is reproduced procedurally (see `design/tools/`).
 | `retail-black-marble-gold.webp` | Dreamstime stock via client upload | Reference for Retail / Minorista mode (Full black marble with gold kintsugi fissures) | 2026-10-22 |
 | `wholesale-white-marble-gold.webp` | Dreamstime stock via client upload | Reference for Wholesale / Mayorista mode (Full white marble with gold kintsugi fissures) | 2026-10-22 |
 | `cracked-white-stone.webp` | Dreamstime stock via client upload | Alternative white stone fracture reference | 2026-10-22 |
+| `split-black-white-gold-kintsugi.jpg` | Provided directly by client/user | Master inspiration reference for dual split background and component textures | 2026-10-22 |

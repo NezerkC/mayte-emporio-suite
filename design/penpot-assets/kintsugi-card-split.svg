@@ -1,87 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 560" width="380" height="560">
 
   <defs>
-    <!-- Organic Marble Stone Turbulences -->
-    <filter id="darkMarbleTexture" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.009" numOctaves="6" seed="101" result="noise" />
+    <!-- Stone Marbling Noise Filter defined in userSpaceOnUse to avoid any bounding box clipping -->
+    <filter id="darkMarbleFilter" x="0" y="0" width="380" height="560" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.010" numOctaves="5" seed="111" result="noise" />
       <feColorMatrix type="matrix" values="
-        0.18 0 0 0 0.04
-        0 0.20 0 0 0.05
-        0 0 0.24 0 0.07
-        0 0 0 1 0" in="noise" result="tintedNoise" />
-      <feBlend mode="overlay" in="SourceGraphic" in2="tintedNoise" />
+        0.22 0 0 0 0.06
+        0 0.24 0 0 0.07
+        0 0 0.28 0 0.09
+        0 0 0 0.90 0" in="noise" result="cloud" />
+      <feBlend mode="screen" in="SourceGraphic" in2="cloud" />
     </filter>
 
-    <filter id="whiteMarbleTexture" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="5" seed="202" result="smoke" />
+    <filter id="whiteMarbleFilter" x="0" y="0" width="380" height="560" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="4" seed="222" result="smoke" />
       <feColorMatrix type="matrix" values="
-        0.55 0 0 0 0.65
-        0 0.58 0 0 0.68
-        0 0 0.62 0 0.72
-        0 0 0 0.85 0" in="smoke" result="veinCloud" />
-      <feBlend mode="multiply" in="SourceGraphic" in2="veinCloud" />
+        0.55 0 0 0 0.55
+        0 0.58 0 0 0.58
+        0 0 0.62 0 0.62
+        0 0 0 0.75 0" in="smoke" result="quartz" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="quartz" />
     </filter>
 
-    <!-- Granular Gold Leaf / Molten Solder Sparkle Filter -->
-    <filter id="goldLeafSparkle" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.18" numOctaves="4" seed="303" result="granule" />
-      <feColorMatrix type="matrix" values="
-        1 0 0 0 0
-        0 0.85 0 0 0
-        0 0 0.40 0 0
-        0 0 0 1.5 0" in="granule" result="goldNoise" />
-      <feSpecularLighting in="granule" surfaceScale="2.8" specularConstant="1.6" specularExponent="22" lighting-color="#fff8db" result="specLight">
-        <fePointLight x="720" y="200" z="240" />
+    <!-- Gold Leaf Sparkle strictly clipped to SourceAlpha -->
+    <filter id="goldSparkleFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16 0.16" numOctaves="3" seed="333" result="granule" />
+      <feSpecularLighting in="granule" surfaceScale="2.2" specularConstant="1.6" specularExponent="24" lighting-color="#fffde0" result="specLight">
+        <fePointLight x="190.0" y="168.0" z="180" />
       </feSpecularLighting>
-      <feComposite in="SourceGraphic" in2="specLight" operator="arithmetic" k1="0" k2="1.0" k3="0.85" k4="0" result="litGold" />
-      <feBlend mode="screen" in="litGold" in2="goldNoise" />
+      <feComposite in="specLight" in2="SourceAlpha" operator="in" result="clippedSpec" />
+      <feComposite in="SourceGraphic" in2="clippedSpec" operator="arithmetic" k1="0" k2="1.0" k3="0.85" k4="0" />
     </filter>
 
-    <!-- Drop Shadows for 3D Solder Overhang -->
-    <filter id="seamShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="-3" dy="2" stdDeviation="4" flood-color="#020305" flood-opacity="0.85" />
-      <feDropShadow dx="3" dy="2" stdDeviation="3.5" flood-color="#1b1204" flood-opacity="0.45" />
+    <!-- Soft 3D fracture shadow -->
+    <filter id="fractureShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-2" dy="2" stdDeviation="3.5" flood-color="#020305" flood-opacity="0.85" />
     </filter>
 
-    <filter id="branchShadow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="branchShadow" x="-15%" y="-15%" width="130%" height="130%">
       <feDropShadow dx="-1.5" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.75" />
     </filter>
 
-    <!-- Gold Gradients -->
+    <!-- Gradients -->
     <linearGradient id="goldDeepBase" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#644211" />
-      <stop offset="30%" stop-color="#8c5f1c" />
-      <stop offset="65%" stop-color="#af812d" />
-      <stop offset="100%" stop-color="#5a370b" />
+      <stop offset="0%" stop-color="#5c3809" />
+      <stop offset="35%" stop-color="#825615" />
+      <stop offset="70%" stop-color="#a47726" />
+      <stop offset="100%" stop-color="#503006" />
     </linearGradient>
 
     <linearGradient id="goldBodyShimmer" x1="0%" y1="0%" x2="100%" y2="80%">
       <stop offset="0%" stop-color="#c99f3b" />
-      <stop offset="25%" stop-color="#e9c86a" />
-      <stop offset="50%" stop-color="#ffd878" />
-      <stop offset="75%" stop-color="#d6a943" />
-      <stop offset="100%" stop-color="#b08328" />
+      <stop offset="25%" stop-color="#ebb94a" />
+      <stop offset="50%" stop-color="#ffd566" />
+      <stop offset="75%" stop-color="#dfa837" />
+      <stop offset="100%" stop-color="#b88320" />
+    </linearGradient>
+
+    <linearGradient id="goldFoilErosion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a27e32" />
+      <stop offset="40%" stop-color="#d4aa48" />
+      <stop offset="75%" stop-color="#f0cb67" />
+      <stop offset="100%" stop-color="#8b6520" />
     </linearGradient>
 
     <linearGradient id="goldSpecularCrest" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff9df" />
-      <stop offset="35%" stop-color="#ffffff" />
-      <stop offset="70%" stop-color="#fff2be" />
-      <stop offset="100%" stop-color="#f5d06d" />
+      <stop offset="0%" stop-color="#fffce8" />
+      <stop offset="40%" stop-color="#ffffff" />
+      <stop offset="75%" stop-color="#fff4c2" />
+      <stop offset="100%" stop-color="#f6d371" />
     </linearGradient>
 
-    <linearGradient id="darkStoneGradient" x1="0%" y1="0%" x2="70%" y2="100%">
-      <stop offset="0%" stop-color="#0a0c10" />
-      <stop offset="35%" stop-color="#141820" />
-      <stop offset="70%" stop-color="#1d222b" />
-      <stop offset="100%" stop-color="#111419" />
+    <linearGradient id="darkStoneGradient" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e13" />
+      <stop offset="30%" stop-color="#141820" />
+      <stop offset="65%" stop-color="#1f2530" />
+      <stop offset="100%" stop-color="#101318" />
     </linearGradient>
 
-    <linearGradient id="whiteStoneGradient" x1="20%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fdfdfd" />
-      <stop offset="40%" stop-color="#f3f5f8" />
-      <stop offset="75%" stop-color="#e4e8ef" />
-      <stop offset="100%" stop-color="#d9dee7" />
+    <linearGradient id="whiteStoneGradient" x1="10%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcfcfd" />
+      <stop offset="35%" stop-color="#f3f5f8" />
+      <stop offset="70%" stop-color="#e3e7ee" />
+      <stop offset="100%" stop-color="#d6dce6" />
     </linearGradient>
   </defs>
 
@@ -90,32 +91,39 @@
     <rect x="0" y="0" width="380" height="560" rx="24" ry="24" />
   </clipPath>
 
-  <!-- CLIPPED STONE CARD BODY -->
   <g clip-path="url(#cardClip)">
     
-    <path d="M -20.0,-20.0 L 247.0,-20.0 L 249.5,-4.4 L 256.0,20.0 L 256.1,48.5 L 240.3,91.6 L 235.1,112.4 L 239.6,146.1 L 225.8,177.6 L 220.0,196.0 L 207.5,214.0 L 186.8,228.1 L 180.4,250.4 L 176.3,263.8 L 180.2,287.2 L 177.6,318.7 L 178.2,341.4 L 171.0,380.0 L 169.2,400.3 L 169.9,414.1 L 173.0,429.0 L 177.2,455.5 L 166.7,500.7 L 164.7,535.5 L 149.1,554.5 L 133.0,580.0 L -20.0,580.0 Z" fill="url(#darkStoneGradient)" filter="url(#darkMarbleTexture)" />
-    <path d="M 400.0,-20.0 L 247.0,-20.0 L 249.5,-4.4 L 256.0,20.0 L 256.1,48.5 L 240.3,91.6 L 235.1,112.4 L 239.6,146.1 L 225.8,177.6 L 220.0,196.0 L 207.5,214.0 L 186.8,228.1 L 180.4,250.4 L 176.3,263.8 L 180.2,287.2 L 177.6,318.7 L 178.2,341.4 L 171.0,380.0 L 169.2,400.3 L 169.9,414.1 L 173.0,429.0 L 177.2,455.5 L 166.7,500.7 L 164.7,535.5 L 149.1,554.5 L 133.0,580.0 L 400.0,580.0 Z" fill="url(#whiteStoneGradient)" filter="url(#whiteMarbleTexture)" />
-    <g id="card-seam">
-      <path d="M 240.9,-19.0 L 243.5,-3.1 L 249.9,20.8 L 250.1,47.1 L 234.4,89.7 L 228.9,112.3 L 233.5,145.2 L 220.0,175.3 L 214.5,193.2 L 203.2,209.5 L 181.8,224.4 L 174.4,248.7 L 170.1,263.7 L 174.0,287.3 L 171.4,318.5 L 172.0,340.8 L 164.9,379.1 L 163.0,400.1 L 163.8,415.0 L 166.9,430.1 L 171.0,455.0 L 160.5,499.7 L 158.8,533.6 L 144.1,550.9 L 127.8,576.7 L 141.3,585.2 L 157.1,560.2 L 174.0,538.6 L 176.4,502.2 L 186.9,456.4 L 182.7,427.3 L 179.6,412.8 L 179.0,400.6 L 180.7,381.5 L 188.0,342.5 L 187.3,319.1 L 190.0,287.0 L 186.1,263.8 L 189.8,253.2 L 194.6,234.0 L 214.3,221.1 L 228.8,200.4 L 234.9,181.2 L 249.3,147.5 L 244.9,112.5 L 249.6,94.7 L 265.7,50.6 L 265.8,18.8 L 259.1,-6.6 L 256.7,-21.6 Z" fill="#050608" opacity="0.85" filter="url(#seamShadow)" />
-      <path d="M 241.1,-19.0 L 243.7,-3.1 L 250.1,20.8 L 250.3,47.2 L 234.6,89.7 L 229.1,112.3 L 233.7,145.2 L 220.2,175.4 L 214.6,193.3 L 203.3,209.7 L 181.9,224.5 L 174.6,248.8 L 170.3,263.7 L 174.2,287.3 L 171.6,318.5 L 172.2,340.8 L 165.1,379.1 L 163.2,400.1 L 164.0,414.9 L 167.1,430.0 L 171.2,455.0 L 160.7,499.8 L 159.0,533.7 L 144.3,551.0 L 127.9,576.8 L 138.1,583.2 L 154.0,558.0 L 170.4,537.4 L 172.6,501.6 L 183.1,456.0 L 179.0,428.0 L 175.9,413.3 L 175.2,400.5 L 176.9,380.9 L 184.2,342.1 L 183.6,319.0 L 186.2,287.0 L 182.3,263.8 L 186.1,252.1 L 191.6,231.7 L 211.6,218.3 L 225.4,198.7 L 231.4,179.8 L 245.5,146.9 L 241.1,112.5 L 246.0,93.5 L 262.0,49.8 L 262.0,19.3 L 255.4,-5.7 L 252.9,-21.0 Z" fill="url(#goldDeepBase)" />
-      <path d="M 241.1,-19.0 L 243.7,-3.1 L 250.1,20.8 L 250.3,47.2 L 234.6,89.7 L 229.1,112.3 L 233.7,145.2 L 220.2,175.4 L 214.6,193.3 L 203.3,209.7 L 181.9,224.5 L 174.6,248.8 L 170.3,263.7 L 174.2,287.3 L 171.6,318.5 L 172.2,340.8 L 165.1,379.1 L 163.2,400.1 L 164.0,414.9 L 167.1,430.0 L 171.2,455.0 L 160.7,499.8 L 159.0,533.7 L 144.3,551.0 L 127.9,576.8 L 138.1,583.2 L 154.0,558.0 L 170.4,537.4 L 172.6,501.6 L 183.1,456.0 L 179.0,428.0 L 175.9,413.3 L 175.2,400.5 L 176.9,380.9 L 184.2,342.1 L 183.6,319.0 L 186.2,287.0 L 182.3,263.8 L 186.1,252.1 L 191.6,231.7 L 211.6,218.3 L 225.4,198.7 L 231.4,179.8 L 245.5,146.9 L 241.1,112.5 L 246.0,93.5 L 262.0,49.8 L 262.0,19.3 L 255.4,-5.7 L 252.9,-21.0 Z" fill="url(#goldBodyShimmer)" filter="url(#goldLeafSparkle)" />
-      <path d="M 243.6,-19.4 L 246.2,-3.7 L 252.6,20.5 L 252.8,47.7 L 237.0,90.5 L 231.6,112.3 L 236.2,145.6 L 222.6,176.3 L 216.9,194.4 L 205.1,211.5 L 184.0,226.0 L 177.1,249.5 L 172.8,263.8 L 176.8,287.3 L 174.1,318.6 L 174.8,341.0 L 167.6,379.5 L 165.7,400.2 L 166.5,414.6 L 169.6,429.6 L 173.7,455.2 L 163.3,500.2 L 161.4,534.5 L 146.3,552.5 L 130.1,578.2 L 133.9,580.6 L 150.0,555.1 L 165.7,535.9 L 167.7,500.8 L 178.2,455.6 L 174.1,428.8 L 170.9,414.0 L 170.2,400.3 L 172.0,380.2 L 179.3,341.5 L 178.6,318.8 L 181.3,287.2 L 177.3,263.8 L 181.4,250.7 L 187.6,228.7 L 208.2,214.8 L 220.9,196.5 L 226.8,178.0 L 240.6,146.2 L 236.1,112.4 L 241.3,91.9 L 257.2,48.7 L 257.1,19.9 L 250.6,-4.7 L 248.0,-20.2 Z" fill="url(#goldSpecularCrest)" />
+    <clipPath id="cardLeftClip">
+      <path d="M -20.0,-20.0 L 247.0,-20.0 L 249.7,0.9 L 255.9,27.2 L 255.0,56.1 L 240.4,90.3 L 235.0,114.4 L 240.2,145.3 L 227.2,173.9 L 220.0,196.0 L 206.7,215.9 L 185.3,230.2 L 179.1,254.0 L 174.1,272.1 L 178.5,296.1 L 176.2,324.5 L 177.0,348.5 L 171.0,380.0 L 167.8,403.1 L 168.0,422.1 L 171.5,441.8 L 174.7,468.7 L 166.3,504.1 L 164.7,535.3 L 148.3,555.4 L 133.0,580.0 L -20.0,580.0 Z" />
+    </clipPath>
+    <clipPath id="cardRightClip">
+      <path d="M 400.0,-20.0 L 247.0,-20.0 L 249.7,0.9 L 255.9,27.2 L 255.0,56.1 L 240.4,90.3 L 235.0,114.4 L 240.2,145.3 L 227.2,173.9 L 220.0,196.0 L 206.7,215.9 L 185.3,230.2 L 179.1,254.0 L 174.1,272.1 L 178.5,296.1 L 176.2,324.5 L 177.0,348.5 L 171.0,380.0 L 167.8,403.1 L 168.0,422.1 L 171.5,441.8 L 174.7,468.7 L 166.3,504.1 L 164.7,535.3 L 148.3,555.4 L 133.0,580.0 L 400.0,580.0 Z" />
+    </clipPath>
+
+    <g clip-path="url(#cardLeftClip)">
+      <rect width="380" height="560" fill="url(#darkStoneGradient)" filter="url(#darkMarbleFilter)" />
+    </g>
+    <g clip-path="url(#cardRightClip)">
+      <rect width="380" height="560" fill="url(#whiteStoneGradient)" filter="url(#whiteMarbleFilter)" />
+    </g>
+    <g id="card-seam" filter="url(#fractureShadow)">
+      <path d="M 240.1,-19.1 L 242.9,2.2 L 249.0,27.9 L 248.2,54.4 L 233.8,88.1 L 228.0,114.3 L 233.3,144.4 L 220.7,171.3 L 213.7,192.9 L 201.8,210.9 L 179.6,226.1 L 172.4,252.2 L 167.1,272.0 L 171.5,296.4 L 169.2,324.3 L 170.0,347.9 L 164.1,378.8 L 160.8,402.6 L 161.1,422.7 L 164.6,442.8 L 167.7,468.1 L 159.3,503.1 L 158.1,533.0 L 142.5,551.4 L 127.1,576.3 L 138.9,583.7 L 154.0,559.5 L 171.3,537.7 L 173.2,505.1 L 181.6,469.3 L 178.4,440.9 L 175.0,421.4 L 174.8,403.6 L 177.9,381.2 L 183.9,349.2 L 183.2,324.7 L 185.5,295.8 L 181.1,272.2 L 185.9,255.8 L 191.0,234.3 L 211.6,220.9 L 226.3,199.1 L 233.7,176.5 L 247.2,146.2 L 242.0,114.4 L 247.1,92.6 L 261.8,57.8 L 262.9,26.5 L 256.6,-0.4 L 253.9,-20.9 Z" fill="url(#goldFoilErosion)" opacity="0.9" />
+      <path d="M 242.8,-19.4 L 245.6,1.7 L 251.7,27.6 L 250.9,55.1 L 236.4,89.0 L 230.7,114.4 L 236.0,144.8 L 223.3,172.4 L 216.2,194.1 L 203.7,212.9 L 181.8,227.7 L 175.0,252.9 L 169.8,272.0 L 174.3,296.3 L 172.0,324.4 L 172.7,348.1 L 166.8,379.3 L 163.6,402.8 L 163.8,422.5 L 167.3,442.4 L 170.4,468.3 L 162.1,503.5 L 160.7,533.9 L 144.8,553.0 L 129.4,577.8 L 136.6,582.2 L 151.7,557.9 L 168.7,536.8 L 170.5,504.7 L 178.9,469.0 L 175.7,441.2 L 172.3,421.7 L 172.0,403.4 L 175.2,380.7 L 181.2,348.9 L 180.5,324.6 L 182.8,296.0 L 178.3,272.2 L 183.2,255.1 L 188.7,232.7 L 209.6,218.9 L 223.8,197.9 L 231.2,175.5 L 244.4,145.9 L 239.2,114.4 L 244.5,91.7 L 259.1,57.1 L 260.2,26.8 L 253.9,0.1 L 251.2,-20.6 Z" fill="url(#goldDeepBase)" />
+      <path d="M 242.8,-19.4 L 245.6,1.7 L 251.7,27.6 L 250.9,55.1 L 236.4,89.0 L 230.7,114.4 L 236.0,144.8 L 223.3,172.4 L 216.2,194.1 L 203.7,212.9 L 181.8,227.7 L 175.0,252.9 L 169.8,272.0 L 174.3,296.3 L 172.0,324.4 L 172.7,348.1 L 166.8,379.3 L 163.6,402.8 L 163.8,422.5 L 167.3,442.4 L 170.4,468.3 L 162.1,503.5 L 160.7,533.9 L 144.8,553.0 L 129.4,577.8 L 136.6,582.2 L 151.7,557.9 L 168.7,536.8 L 170.5,504.7 L 178.9,469.0 L 175.7,441.2 L 172.3,421.7 L 172.0,403.4 L 175.2,380.7 L 181.2,348.9 L 180.5,324.6 L 182.8,296.0 L 178.3,272.2 L 183.2,255.1 L 188.7,232.7 L 209.6,218.9 L 223.8,197.9 L 231.2,175.5 L 244.4,145.9 L 239.2,114.4 L 244.5,91.7 L 259.1,57.1 L 260.2,26.8 L 253.9,0.1 L 251.2,-20.6 Z" fill="url(#goldBodyShimmer)" filter="url(#goldSparkleFilter)" />
+      <path d="M 244.5,-19.7 L 247.3,1.4 L 253.5,27.4 L 252.5,55.5 L 238.1,89.5 L 232.5,114.4 L 237.7,145.0 L 224.9,173.0 L 217.8,194.9 L 204.9,214.1 L 183.3,228.7 L 176.7,253.3 L 171.6,272.1 L 176.0,296.2 L 173.7,324.4 L 174.5,348.3 L 168.5,379.6 L 165.3,402.9 L 165.5,422.3 L 169.0,442.2 L 172.2,468.5 L 163.8,503.7 L 162.3,534.5 L 146.2,554.0 L 130.9,578.7 L 133.4,580.3 L 148.7,555.7 L 165.2,535.5 L 166.8,504.2 L 175.1,468.7 L 172.0,441.8 L 168.5,422.0 L 168.3,403.1 L 171.5,380.1 L 177.5,348.6 L 176.7,324.5 L 179.0,296.1 L 174.6,272.1 L 179.6,254.1 L 185.7,230.5 L 207.0,216.3 L 220.4,196.2 L 227.7,174.1 L 240.7,145.4 L 235.5,114.4 L 240.9,90.5 L 255.5,56.2 L 256.4,27.1 L 250.2,0.8 L 247.5,-20.1 Z" fill="url(#goldSpecularCrest)" />
     </g>
 
 
-    <!-- Glassmorphic Content Panels (Drive-to-Store UI) -->
-    <!-- Product Image Placeholder Frame -->
-    <rect x="18" y="68" width="344" height="200" rx="16" fill="rgba(10, 14, 20, 0.35)" stroke="rgba(255, 255, 255, 0.12)" stroke-dasharray="4 4" />
-    <text x="190" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="rgba(240, 240, 240, 0.65)" letter-spacing="2" text-anchor="middle">FOTO DEL PRODUCTO</text>
+    <!-- Drive-to-Store UI Overlay -->
+    <rect x="18" y="68" width="344" height="200" rx="16" fill="rgba(10, 14, 20, 0.40)" stroke="rgba(255, 255, 255, 0.12)" stroke-dasharray="4 4" />
+    <text x="190" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="rgba(240, 240, 240, 0.70)" letter-spacing="2" text-anchor="middle">FOTO DEL PRODUCTO</text>
 
     <!-- Top Badge Row -->
-    <!-- In Stock Pill -->
-    <rect x="18" y="18" width="154" height="32" rx="16" fill="rgba(6, 40, 24, 0.75)" stroke="#10b981" stroke-width="1.2" />
+    <rect x="18" y="18" width="154" height="32" rx="16" fill="rgba(6, 40, 24, 0.85)" stroke="#10b981" stroke-width="1.2" />
     <circle cx="32" cy="34" r="4.5" fill="#10b981" />
     <text x="44" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#34d399" letter-spacing="0.5">EN STOCK EN TIENDA</text>
 
-    <!-- Aisle / Quantity Badge -->
-    <rect x="238" y="18" width="124" height="32" rx="16" fill="rgba(15, 20, 28, 0.75)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" />
+    <rect x="238" y="18" width="124" height="32" rx="16" fill="rgba(15, 20, 28, 0.85)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" />
     <text x="300" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle">Pasillo 2 · 48 un.</text>
 
     <!-- Product Details -->
@@ -123,20 +131,17 @@
     <text x="20" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#ffffff">Set Tazas Cerámica Marquina</text>
 
     <!-- Dual Pricing Box (Frosted Acrylic) -->
-    <rect x="18" y="344" width="344" height="92" rx="14" fill="rgba(10, 14, 20, 0.65)" stroke="rgba(218, 175, 78, 0.3)" stroke-width="1" />
+    <rect x="18" y="344" width="344" height="92" rx="14" fill="rgba(10, 14, 20, 0.72)" stroke="rgba(218, 175, 78, 0.35)" stroke-width="1" />
     
-    <!-- Detalle Price -->
     <text x="36" y="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="1">PRECIO DETALLE</text>
     <text x="36" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#ffffff">$4.990</text>
     <text x="36" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#64748b">c/u de 1 a 2 un.</text>
 
-    <!-- Mayorista Badge + Price -->
     <rect x="204" y="358" width="76" height="18" rx="9" fill="rgba(218, 175, 78, 0.25)" stroke="rgba(218, 175, 78, 0.6)" stroke-width="0.8" />
     <text x="242" y="371" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#f6d57b" letter-spacing="1" text-anchor="middle">MAYORISTA</text>
     <text x="204" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#f6d57b">$3.290</text>
     <text x="204" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#fcd34d">Desde 3 un. surtidas</text>
 
-    <!-- Verified Timestamp -->
     <text x="190" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#cbd5e1" text-anchor="middle">✓ Stock y precio verificados hoy a las 11:30 hrs</text>
 
     <!-- WhatsApp CTA Button -->
@@ -144,6 +149,5 @@
     <text x="190" y="513" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" fill="#201504" letter-spacing="1" text-anchor="middle">APARTAR Y RETIRAR EN TIENDA</text>
   </g>
 
-  <!-- Card Border -->
   <rect x="1" y="1" width="378" height="558" rx="24" ry="24" fill="none" stroke="url(#goldBodyShimmer)" stroke-width="1.8" />
 </svg>
