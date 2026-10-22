@@ -1,0 +1,73 @@
+{
+  "kintsugi-gold-marble.jpg": {
+    "dominant": [
+      {
+        "hex": "#212428",
+        "share": 0.1104,
+        "luminance": 0.1398
+      },
+      {
+        "hex": "#3e4147",
+        "share": 0.1017,
+        "luminance": 0.2541
+      },
+      {
+        "hex": "#484b51",
+        "share": 0.2151,
+        "luminance": 0.2933
+      },
+      {
+        "hex": "#616160",
+        "share": 0.0545,
+        "luminance": 0.3801
+      },
+      {
+        "hex": "#9d9c99",
+        "share": 0.1444,
+        "luminance": 0.6117
+      },
+      {
+        "hex": "#b7b6b3",
+        "share": 0.1169,
+        "luminance": 0.7137
+      },
+      {
+        "hex": "#cfcfcf",
+        "share": 0.1242,
+        "luminance": 0.8118
+      },
+      {
+        "hex": "#e5e7ea",
+        "share": 0.1328,
+        "luminance": 0.9051
+      }
+    ],
+    "accents": [
+      {
+        "hex": "#816a41",
+        "share_of_accent_pixels": 0.2159,
+        "luminance": 0.4233
+      },
+      {
+        "hex": "#a48b57",
+        "share_of_accent_pixels": 0.2687,
+        "luminance": 0.5512
+      },
+      {
+        "hex": "#bba26a",
+        "share_of_accent_pixels": 0.2246,
+        "luminance": 0.6403
+      },
+      {
+        "hex": "#cbb378",
+        "share_of_accent_pixels": 0.1688,
+        "luminance": 0.7053
+      },
+      {
+        "hex": "#dcc485",
+        "share_of_accent_pixels": 0.1221,
+        "luminance": 0.7708
+      }
+    ]
+  }
+}

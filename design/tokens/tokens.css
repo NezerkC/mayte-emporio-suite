@@ -1,47 +1,65 @@
 /* Generated from tokens.json by build_tokens.py - do not edit by hand */
 :root {
-  /* color/stone */
-  --color-stone-950: #040405;
-  --color-stone-900: #0b0b0d;
-  --color-stone-800: #16171b;
-  --color-stone-700: #22252c;
+  /* color/marble-dark */
+  --color-marble-dark-950: #0d0f12;
+  --color-marble-dark-900: #16191f;
+  --color-marble-dark-800: #212428;
+  --color-marble-dark-700: #333740;
+
+  /* color/marble-light */
+  --color-marble-light-50: #ffffff;
+  --color-marble-light-100: #f8f9fa;
+  --color-marble-light-200: #e5e7ea;
+  --color-marble-light-300: #cfcfcf;
+  --color-marble-light-500: #616160;
+  --color-marble-light-900: #0f172a;
 
   /* color/gold */
   --color-gold-deep: #7a4d0e;
-  --color-gold-base: #b5801f;
-  --color-gold-mid: #e9bf5c;
-  --color-gold-highlight: #ffe39a;
-  --color-gold-thin: #c9a04a;
-  --color-gold-muted: #ab9265;
+  --color-gold-base: #a48b57;
+  --color-gold-mid: #bba26a;
+  --color-gold-highlight: #dcc485;
+  --color-gold-specular: #ffe39a;
 
-  /* color/text */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #a3adbd;
-  --color-text-muted: #7c8799;
+  /* color/retail */
+  --color-retail-bg: #121417;
+  --color-retail-surface: rgba(22, 25, 31, 0.75);
+  --color-retail-text: #f8fafc;
+  --color-retail-text-muted: #94a3b8;
+  --color-retail-border: rgba(220, 196, 133, 0.25);
+
+  /* color/wholesale */
+  --color-wholesale-bg: #f4f6f8;
+  --color-wholesale-surface: rgba(255, 255, 255, 0.88);
+  --color-wholesale-text: #0f172a;
+  --color-wholesale-text-muted: #475569;
+  --color-wholesale-border: rgba(180, 140, 70, 0.35);
 
   /* color/status */
   --color-status-in-stock: #10b981;
   --color-status-in-stock-text: #34d399;
   --color-status-low-stock: #f59e0b;
-  --color-status-out-of-stock: #ef4444;
-
-  /* color/glass */
-  --color-glass-smoked: rgba(0, 0, 0, 0.5);
-  --color-glass-edge: rgba(255, 255, 255, 0.12);
+  --color-status-whatsapp: #25d366;
 
   /* gradient */
-  --gradient-gold-metal: linear-gradient(45deg, #8c5c14 0%, #e9bf5c 20%, #a87418 38%, #ffe39a 55%, #b5801f 72%, #f0c868 88%, #7a4d0e 100%);
-  --gradient-gold-cta: linear-gradient(90deg, #b8821f 0%, #f6d47a 45%, #a8721a 100%);
+  --gradient-kintsugi-seam: linear-gradient(135deg, #7a4d0e 0%, #bba26a 30%, #ffe39a 50%, #a48b57 70%, #dcc485 100%);
+  --gradient-gold-button: linear-gradient(90deg, #bba26a 0%, #ffe39a 50%, #a48b57 100%);
+  --gradient-retail-glass: linear-gradient(180deg, rgba(33, 36, 40, 0.85) 0%, rgba(18, 20, 23, 0.75) 100%);
+  --gradient-wholesale-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 243, 246, 0.85) 100%);
 
   /* font */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --font-size-xs: 11px;
   --font-size-sm: 13px;
-  --font-size-base: 16px;
-  --font-size-lg: 20px;
-  --font-size-price: 26px;
-  --font-size-display: 48px;
-  --font-weight-regular: 500;
+  --font-size-base: 15px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-price: 30px;
+  --font-size-display: 52px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-black: 900;
@@ -49,10 +67,11 @@
   /* radius */
   --radius-pill: 999px;
   --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 16px;
-  --radius-card: 24px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-card: 20px;
 
   /* shadow */
-  --shadow-gold-glow: 0 0 12px rgba(217, 164, 64, 0.35);
+  --shadow-gold-glow: 0 0 20px rgba(220, 196, 133, 0.4);
+  --shadow-card-soft: 0 10px 30px rgba(0, 0, 0, 0.18);
 }

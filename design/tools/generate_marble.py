@@ -74,6 +74,16 @@ def polyline(points, norm_offset=0.0):
     return "M" + " L".join(out)
 
 
+def walk(x, y, angle, steps, step_len, wobble):
+    pts = [(x, y)]
+    for _ in range(steps):
+        angle += random.uniform(-wobble, wobble)
+        x += math.cos(angle) * step_len * random.uniform(0.6, 1.4)
+        y += math.sin(angle) * step_len * random.uniform(0.6, 1.4)
+        pts.append((x, y))
+    return pts
+
+
 # Junction nodes defining geometric stone shards
 J_BOT = (75, 595)
 J1 = (135, 480)
@@ -145,6 +155,33 @@ for ctrl, width in SEAMS:
     
     # 4. Specular crest hairline
     gold_crests.append(polyline(pts, norm_offset=1.6))
+
+# Collect all spine points for spiderweb branching
+all_spine_pts = []
+for ctrl, _ in SEAMS:
+    all_spine_pts.extend(subdivide_stone_rupture(ctrl, depth=2, rough=0.12))
+
+# 1. Gold capillary spiderweb branches (fine gold threads radiating into the stone)
+gold_capillaries = []
+for _ in range(45):
+    x, y = random.choice(all_spine_pts)
+    pts = walk(x, y, random.uniform(0, 2 * math.pi), random.randint(5, 12), random.uniform(6, 12), 0.65)
+    gold_capillaries.append((polyline(pts), random.uniform(0.5, 1.0), random.uniform(0.35, 0.75)))
+
+# 2. Spiderweb craquelure (dense network of delicate hairline cracks across the marble)
+spiderweb_lines = []
+for _ in range(160):
+    x, y = random.uniform(-20, W + 20), random.uniform(-20, H + 20)
+    pts = walk(x, y, random.uniform(0, 2 * math.pi), random.randint(6, 18), random.uniform(5, 13), 0.72)
+    color = random.choice(["#4a4b54", "#383940", "#5c5038", "#6a5c3d", "#2d2e33"])
+    spiderweb_lines.append((polyline(pts), color, random.uniform(0.35, 0.75), random.uniform(0.25, 0.55)))
+
+spiderweb_svg = "\n".join(
+    f'      <path d="{d}" stroke="{c}" stroke-width="{w:.2f}" stroke-opacity="{o:.2f}" />' for d, c, w, o in spiderweb_lines
+)
+capillary_svg = "\n".join(
+    f'      <path d="{d}" stroke="url(#goldThin)" stroke-width="{w:.2f}" stroke-opacity="{o:.2f}" />' for d, w, o in gold_capillaries
+)
 
 # Weld pool circles for junctions (organic pooling without artificial white dots)
 weld_pools_shadow = []
@@ -232,6 +269,13 @@ BACKGROUND = f"""<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none"
       <stop offset="100%" stop-color="#ffeaab" stop-opacity="0.75" />
     </linearGradient>
 
+    <!-- Thin gold capillary gradient for spiderweb branches -->
+    <linearGradient id="goldThin" x1="0" y1="{H}" x2="{W}" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7a5418" />
+      <stop offset="50%" stop-color="#c9a04a" />
+      <stop offset="100%" stop-color="#8a6420" />
+    </linearGradient>
+
     <!-- Roughness for molten gold edge -->
     <filter id="goldRough" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="3" result="noise" />
@@ -287,6 +331,16 @@ BACKGROUND = f"""<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none"
     <rect width="{W}" height="{H}" fill="url(#stoneBase)" />
     <rect width="{W}" height="{H}" filter="url(#stonePatches)" />
     <rect width="{W}" height="{H}" filter="url(#stoneGrain)" />
+
+    <!-- Spiderweb micro-cracks (calcite web across the stone shards) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+{spiderweb_svg}
+    </g>
+
+    <!-- Fine gold capillaries branching into the spiderweb -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+{capillary_svg}
+    </g>
 
     <!-- Ambient Gold Glow around the thick solder weld seams -->
     <g stroke="#d9a440" stroke-opacity="0.35" stroke-width="10" stroke-linejoin="round" filter="url(#goldGlow)">
