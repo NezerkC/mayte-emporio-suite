@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mayte Emporio - Brand Kit v1</title>
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-stone-950);
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+    a { color: var(--color-gold-mid); }
+    code, pre { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+
+    /* Layout */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; border-top: 1px solid var(--color-glass-edge); }
+    .eyebrow {
+      font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+      letter-spacing: .18em; text-transform: uppercase; color: var(--color-gold-thin);
+    }
+    h2 { color: var(--color-text-primary); font-size: 28px; margin: 6px 0 24px; }
+    h3 { color: var(--color-text-primary); font-size: var(--font-size-base); margin-bottom: 6px; }
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .panel {
+      background: var(--color-stone-900); border: 1px solid var(--color-glass-edge);
+      border-radius: var(--radius-lg); padding: 20px;
+    }
+    .panel img { width: 100%; display: block; border-radius: var(--radius-md); }
+    .caption { font-size: var(--font-size-sm); margin-top: 10px; }
+    .caption code { color: var(--color-gold-mid); }
+
+    /* Hero */
+    .hero {
+      min-height: 560px; display: flex; align-items: flex-end;
+      background: url("../penpot-assets/black-marble-gold-texture.svg") center / cover no-repeat;
+      position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, var(--color-stone-950) 100%);
+    }
+    .hero .wrap { position: relative; z-index: 1; padding-bottom: 56px; width: 100%; }
+    .hero h1 {
+      font-size: var(--font-size-display); font-weight: var(--font-weight-black);
+      color: var(--color-text-primary); line-height: 1.05;
+    }
+    .hero h1 span {
+      background: var(--gradient-gold-metal); -webkit-background-clip: text;
+      background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 560px; margin-top: 14px; color: #d4d8e0; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .chip {
+      font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: var(--color-glass-smoked); border: 1px solid var(--color-glass-edge); color: #e2e8f0;
+    }
+
+    /* Palette */
+    .swatch {
+      border-radius: var(--radius-md); overflow: hidden; cursor: pointer;
+      border: 1px solid var(--color-glass-edge); background: var(--color-stone-900);
+      transition: transform .15s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch .chipcolor { height: 84px; }
+    .swatch .info { padding: 10px 12px; font-size: var(--font-size-xs); }
+    .swatch .info b { display: block; color: var(--color-text-primary); font-size: var(--font-size-sm); }
+    .swatch .info code { color: var(--color-gold-mid); }
+    .palette { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .group-title { margin: 28px 0 12px; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--gradient-gold-cta); color: var(--color-stone-950);
+      font-weight: var(--font-weight-bold); padding: 10px 18px; border-radius: var(--radius-pill);
+      opacity: 0; transition: opacity .2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Type */
+    .type-row { display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--color-glass-edge); }
+    .type-row code { width: 170px; flex-shrink: 0; font-size: var(--font-size-xs); color: var(--color-gold-thin); }
+    .type-row span { color: var(--color-text-primary); }
+
+    /* Icons */
+    .icons { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .icon {
+      text-align: center; padding: 22px 10px; border-radius: var(--radius-md);
+      background: var(--color-stone-900); border: 1px solid var(--color-glass-edge); font-size: var(--font-size-xs);
+    }
+    .icon img { width: 36px; height: 36px; display: block; margin: 0 auto 10px; filter: brightness(0) saturate(100%) invert(80%) sepia(40%) saturate(600%) hue-rotate(5deg); }
+
+    /* Status demo */
+    .badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold); padding: 7px 14px; border-radius: var(--radius-pill);
+      background: rgba(0,0,0,.6); border: 1.2px solid currentColor;
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    /* Code */
+    pre {
+      background: #050506; border: 1px solid var(--color-glass-edge); border-radius: var(--radius-md);
+      padding: 18px; font-size: 12px; color: #cbd5e1; overflow: auto; max-height: 420px;
+    }
+    .copy-btn {
+      margin-bottom: 12px; border: 0; cursor: pointer; padding: 10px 18px; border-radius: var(--radius-md);
+      background: var(--gradient-gold-cta); color: var(--color-stone-950); font-weight: var(--font-weight-bold);
+    }
+
+    /* Process timeline */
+    .steps { counter-reset: s; display: grid; gap: 14px; }
+    .step { counter-increment: s; position: relative; padding-left: 52px; }
+    .step::before {
+      content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px;
+      border-radius: 50%; display: grid; place-items: center; font-weight: var(--font-weight-black);
+      color: var(--color-stone-950); background: var(--gradient-gold-cta);
+    }
+    .step p { font-size: var(--font-size-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-glass-edge); vertical-align: top; }
+    th { color: var(--color-gold-thin); font-size: var(--font-size-xs); letter-spacing: .1em; text-transform: uppercase; }
+    td code { color: var(--color-gold-mid); }
+    .decision { border-left: 3px solid var(--color-gold-base); padding: 12px 16px; background: var(--color-stone-900); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 12px; }
+    footer { padding: 40px 0; font-size: var(--font-size-xs); text-align: center; border-top: 1px solid var(--color-glass-edge); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Brand Kit v1 · Deliverable for development</div>
+      <h1>Mayte Emporio<br /><span>Black Marble &amp; Gold</span></h1>
+      <p>Polished black marble repaired with gold. Everything a developer needs to build the landing page: references, approved assets, palette, tokens, icons and how each piece was produced.</p>
+      <div class="meta">
+        <span class="chip">Frontend :3100</span>
+        <span class="chip">Backend :8100</span>
+        <span class="chip">Approved 2026-10-22</span>
+        <span class="chip">Style: STYLE-black-marble-gold.md</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 2. References -->
+    <section>
+      <div class="eyebrow">01 · References</div>
+      <h2>What the client liked</h2>
+      <div class="grid g2">
+        <div class="panel">
+          <img src="../references/black-marble-gold-kintsugi.jpg" alt="Reference: black marble with gold fractures" />
+          <p class="caption"><b>Black marble with gold fractures (kintsugi look).</b><br />Source: Dreamstime #412553895 - stock, <em>reference only, do not ship</em>. See <code>design/references/sources.md</code>.</p>
+        </div>
+        <div class="panel">
+          <h3>Material rules extracted</h3>
+          <ul class="caption" style="padding-left:18px; display:grid; gap:8px;">
+            <li>Near-black stone with soft lighter and darker patches, never flat.</li>
+            <li>Gold appears <b>only where stone fragments meet</b>. One dominant crack, thinner secondary cracks.</li>
+            <li>Granular, rough gold edges (gold leaf pressed into the crack).</li>
+            <li>Many faint grey hairlines (craquelure) across the surface.</li>
+            <li>Polished finish: soft side spotlight from the right, darker bottom.</li>
+            <li>Real-world name: <b>Portoro marble</b> (breccia) / kintsugi repair.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Approved assets -->
+    <section>
+      <div class="eyebrow">02 · Approved assets</div>
+      <h2>Textures and components</h2>
+      <div class="grid g2">
+        <div class="panel">
+          <img src="../penpot-assets/black-marble-gold-texture.svg" alt="Marble texture" />
+          <p class="caption"><b>Section background texture</b> - live SVG<br /><code>design/penpot-assets/black-marble-gold-texture.svg</code></p>
+        </div>
+        <div class="panel">
+          <img src="../penpot-assets/black-marble-gold-card.svg" alt="Product card" />
+          <p class="caption"><b>Product card</b> - stock badge, aisle, retail vs wholesale price, freshness proof, reserve CTA<br /><code>design/penpot-assets/black-marble-gold-card.svg</code></p>
+        </div>
+      </div>
+      <h3 class="group-title">Stock status (core of the drive-to-store strategy)</h3>
+      <div class="badges">
+        <span class="badge" style="color: var(--color-status-in-stock-text)">EN STOCK EN TIENDA</span>
+        <span class="badge" style="color: var(--color-status-low-stock)">ÚLTIMAS 3 UNIDADES</span>
+        <span class="badge" style="color: var(--color-status-out-of-stock)">AGOTADO</span>
+      </div>
+    </section>
+
+    <!-- 4. Palette -->
+    <section>
+      <div class="eyebrow">03 · Palette</div>
+      <h2>Colors <small style="font-size:13px; color:var(--color-text-muted)">(click to copy the CSS variable)</small></h2>
+      <div id="palette"></div>
+    </section>
+
+    <!-- 5. Typography -->
+    <section>
+      <div class="eyebrow">04 · Typography</div>
+      <h2>Type scale</h2>
+      <p class="caption" style="margin-bottom:12px">Family: <code>var(--font-sans)</code> - system stack (fast, no web font download). Display font is an open decision.</p>
+      <div class="type-row"><code>display · 48 / 900</code><span style="font-size:48px; font-weight:900">Mayte Emporio</span></div>
+      <div class="type-row"><code>price · 26 / 900</code><span style="font-size:26px; font-weight:900">$4.990 <span style="color:var(--color-gold-mid)">$3.290</span></span></div>
+      <div class="type-row"><code>lg · 20 / 800</code><span style="font-size:20px; font-weight:800">Set Tazas Cerámica Marquina</span></div>
+      <div class="type-row"><code>base · 16 / 500</code><span style="font-size:16px; font-weight:500; color:var(--color-text-secondary)">Stock y precio verificados hoy a las 11:30 hrs</span></div>
+      <div class="type-row"><code>xs · 11 / 700 · +0.12em</code><span style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--color-gold-thin)">SKU: MAYTE-9021 · LÍNEA HOGAR</span></div>
+    </section>
+
+    <!-- 6. Icons -->
+    <section>
+      <div class="eyebrow">05 · Icons</div>
+      <h2>Icon set</h2>
+      <div class="grid icons">
+        <div class="icon"><img src="../penpot-assets/instagram.svg" alt="" />instagram.svg</div>
+        <div class="icon"><img src="../penpot-assets/tiktok.svg" alt="" />tiktok.svg</div>
+        <div class="icon"><img src="../penpot-assets/whatsapp.svg" alt="" />whatsapp.svg</div>
+        <div class="icon"><img src="../penpot-assets/shopping-bag.svg" alt="" />shopping-bag.svg</div>
+        <div class="icon"><img src="../penpot-assets/search.svg" alt="" />search.svg</div>
+      </div>
+      <p class="caption">Folder: <code>design/penpot-assets/</code>. For extra UI icons use Heroicons (already loaded in Penpot).</p>
+    </section>
+
+    <!-- 7. Tokens -->
+    <section>
+      <div class="eyebrow">06 · Tokens</div>
+      <h2>Ready to paste</h2>
+      <p class="caption" style="margin-bottom:12px">Source of truth: <code>design/tokens/tokens.json</code> · CSS: <code>design/tokens/tokens.css</code></p>
+      <button class="copy-btn" id="copyTokens">Copy tokens.css</button>
+<!-- TOKENS:START -->
+<pre id="tokensCss">/* Generated from tokens.json by build_tokens.py - do not edit by hand */
+:root {
+  /* color/stone */
+  --color-stone-950: #040405;
+  --color-stone-900: #0b0b0d;
+  --color-stone-800: #16171b;
+  --color-stone-700: #22252c;
+
+  /* color/gold */
+  --color-gold-deep: #7a4d0e;
+  --color-gold-base: #b5801f;
+  --color-gold-mid: #e9bf5c;
+  --color-gold-highlight: #ffe39a;
+  --color-gold-thin: #c9a04a;
+  --color-gold-muted: #ab9265;
+
+  /* color/text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a3adbd;
+  --color-text-muted: #7c8799;
+
+  /* color/status */
+  --color-status-in-stock: #10b981;
+  --color-status-in-stock-text: #34d399;
+  --color-status-low-stock: #f59e0b;
+  --color-status-out-of-stock: #ef4444;
+
+  /* color/glass */
+  --color-glass-smoked: rgba(0, 0, 0, 0.5);
+  --color-glass-edge: rgba(255, 255, 255, 0.12);
+
+  /* gradient */
+  --gradient-gold-metal: linear-gradient(45deg, #8c5c14 0%, #e9bf5c 20%, #a87418 38%, #ffe39a 55%, #b5801f 72%, #f0c868 88%, #7a4d0e 100%);
+  --gradient-gold-cta: linear-gradient(90deg, #b8821f 0%, #f6d47a 45%, #a8721a 100%);
+
+  /* font */
+  --font-sans: system-ui, -apple-system, &#x27;Segoe UI&#x27;, Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-price: 26px;
+  --font-size-display: 48px;
+  --font-weight-regular: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* radius */
+  --radius-pill: 999px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-card: 24px;
+
+  /* shadow */
+  --shadow-gold-glow: 0 0 12px rgba(217, 164, 64, 0.35);
+}
+</pre>
+<!-- TOKENS:END -->
+    </section>
+
+    <!-- 8. Process log -->
+    <section>
+      <div class="eyebrow">07 · Process log</div>
+      <h2>How we got here</h2>
+      <div class="steps" style="margin-bottom:32px">
+        <div class="step"><h3>Intake</h3><p>Client shared a stock photo of black marble with gold cracks. Saved in <code>design/references/</code> with its source.</p></div>
+        <div class="step"><h3>Extract</h3><p>Material rules written from the photo. Palette extracted with <code>extract_palette.py</code> (dominant + accent pass, because thin gold veins are under 9% of pixels).</p></div>
+        <div class="step"><h3>Research</h3><p>Web search identified the material as Portoro marble (breccia) and kintsugi repair, which defined the "gold only at joints" rule.</p></div>
+        <div class="step"><h3>Reproduce</h3><p>Procedural SVG: <code>feTurbulence</code> for stone patches and grain, fractal subdivision for cracks, displacement filter for rough gold. Rendered with headless Edge and compared with the reference.</p></div>
+        <div class="step"><h3>Approve &amp; lock</h3><p>Client approved on 2026-10-22. Previews, style doc and tokens committed.</p></div>
+      </div>
+      <table>
+        <thead><tr><th>Asset</th><th>Origin</th><th>Tool / script</th><th>Iterations</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Marble texture</td><td>Reference photo</td><td><code>design/tools/generate_marble.py</code> · seed <code>20261022</code></td><td>4</td><td>v1 single seam → v2 organic seam → v3 fracture network → v4 darker stone, denser craquelure</td></tr>
+          <tr><td>Product card</td><td>Drive-to-store research</td><td>Same generator (content layer kept)</td><td>4</td><td>Stock badge, aisle, two prices, freshness timestamp, reserve CTA</td></tr>
+          <tr><td>Palette</td><td>Reference photo + render</td><td><code>photo-to-design-kit/scripts/extract_palette.py</code></td><td>2</td><td>Photo gold is muted (<code>#ab9265</code>); approved gold uses the brighter rendered values</td></tr>
+          <tr><td>Social icons</td><td>Hand-authored SVG</td><td>-</td><td>1</td><td>Single-color, recolored via CSS</td></tr>
+          <tr><td>Previews</td><td>Renders</td><td><code>photo-to-design-kit/scripts/render.ps1</code> (headless Edge)</td><td>-</td><td><code>design/penpot-assets/previews/</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 9. Open decisions -->
+    <section>
+      <div class="eyebrow">08 · Open decisions</div>
+      <h2>Pending for design / development</h2>
+      <div class="decision"><b>Card background:</b> full fracture texture vs. cleaner variant (one soft crack on an edge) so price and stock stay readable. Recommended: clean variant.</div>
+      <div class="decision"><b>Display font:</b> keep system stack or add a serif display font for headings (e.g. Playfair Display / Cormorant) for a more premium feel.</div>
+      <div class="decision"><b>Penpot:</b> SVG filters may be flattened on import; use PNG renders as image fills if that happens.</div>
+      <div class="decision"><b>Performance:</b> SVG filters are expensive on mobile. For production, export the texture as an optimized WebP/AVIF background and keep the SVG as the master.</div>
+    </section>
+  </main>
+
+  <footer>Mayte Emporio · Brand Kit v1 · generated with the <code>photo-to-design-kit</code> workflow</footer>
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const palette = [
+      { group: "Stone", items: [
+        ["stone-950", "#040405", "Deepest background"], ["stone-900", "#0b0b0d", "Page background"],
+        ["stone-800", "#16171b", "Raised surface"], ["stone-700", "#22252c", "Borders"] ] },
+      { group: "Gold", items: [
+        ["gold-deep", "#7a4d0e", "Shadow side"], ["gold-base", "#b5801f", "Gold body"],
+        ["gold-mid", "#e9bf5c", "Accent text, icons"], ["gold-highlight", "#ffe39a", "Specular highlight"],
+        ["gold-thin", "#c9a04a", "Hairlines, labels"], ["gold-muted", "#ab9265", "Gold in reference photo"] ] },
+      { group: "Text", items: [
+        ["text-primary", "#ffffff", "Titles, prices"], ["text-secondary", "#a3adbd", "Body"], ["text-muted", "#7c8799", "Fine print"] ] },
+      { group: "Stock status", items: [
+        ["status-in-stock", "#10b981", "In stock"], ["status-low-stock", "#f59e0b", "Last units"], ["status-out-of-stock", "#ef4444", "Sold out"] ] },
+    ];
+
+    const toast = document.getElementById("toast");
+    const notify = (msg) => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1200); };
+    const copy = (text) => navigator.clipboard?.writeText(text).then(() => notify("Copied: " + text.slice(0, 40)));
+
+    const root = document.getElementById("palette");
+    palette.forEach(({ group, items }) => {
+      const title = document.createElement("h3");
+      title.className = "group-title"; title.textContent = group;
+      const grid = document.createElement("div");
+      grid.className = "grid palette";
+      items.forEach(([name, hex, role]) => {
+        const el = document.createElement("div");
+        el.className = "swatch";
+        el.innerHTML = `<div class="chipcolor" style="background:${hex}"></div>
+          <div class="info"><b>${name}</b><code>var(--color-${name})</code><br>${hex} · ${role}</div>`;
+        el.onclick = () => copy(`var(--color-${name})`);
+        grid.appendChild(el);
+      });
+      root.append(title, grid);
+    });
+
+    // Tokens are injected at build time by build_tokens.py (works from file://).
+    document.getElementById("copyTokens").onclick = () => copy(document.getElementById("tokensCss").textContent);
+  </script>
+</body>
+</html>
