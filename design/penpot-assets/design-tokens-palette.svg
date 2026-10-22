@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" viewBox="0 0 500 260" fill="none">
+  <rect width="500" height="260" rx="16" fill="#0b0f19"/>
+  
+  <text x="24" y="36" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Mayte Emporio — Design Tokens</text>
+  <text x="24" y="56" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Tokens de color y superficies para importar o cuentagotas en Penpot</text>
+
+  <!-- Swatch 1: Brand Red -->
+  <rect x="24" y="80" width="70" height="70" rx="10" fill="#dc2626"/>
+  <text x="24" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Brand Red</text>
+  <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#dc2626</text>
+
+  <!-- Swatch 2: Brand Amber -->
+  <rect x="104" y="80" width="70" height="70" rx="10" fill="#f59e0b"/>
+  <text x="104" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Brand Amber</text>
+  <text x="104" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#f59e0b</text>
+
+  <!-- Swatch 3: Dark Neutral -->
+  <rect x="184" y="80" width="70" height="70" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="184" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Dark Surface</text>
+  <text x="184" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#0f172a</text>
+
+  <!-- Swatch 4: WhatsApp Green -->
+  <rect x="264" y="80" width="70" height="70" rx="10" fill="#25d366"/>
+  <text x="264" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">WhatsApp</text>
+  <text x="264" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#25d366</text>
+
+  <!-- Swatch 5: TikTok Cyan -->
+  <rect x="344" y="80" width="70" height="70" rx="10" fill="#00f2fe"/>
+  <text x="344" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">TikTok Cyan</text>
+  <text x="344" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#00f2fe</text>
+
+  <!-- Swatch 6: Instagram Pink -->
+  <rect x="424" y="80" width="52" height="70" rx="10" fill="#e1306c"/>
+  <text x="424" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Insta Pink</text>
+  <text x="424" y="182" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">#e1306c</text>
+
+  <!-- Glass Spec Note -->
+  <rect x="24" y="205" width="452" height="36" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="36" y="228" font-family="system-ui, sans-serif" font-size="11" fill="#cbd5e1">Liquid Glass Recipe: Fill #FFFFFF 8% | Stroke #FFFFFF 20% | Blur 16px</text>
+</svg>

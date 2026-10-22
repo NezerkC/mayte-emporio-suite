@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="500" viewBox="0 0 340 500" fill="none">
+  <defs>
+    <!-- Glass border specular lighting -->
+    <linearGradient id="card-border" x1="0" y1="0" x2="340" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- Glass fill -->
+    <linearGradient id="card-glass-fill" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <!-- Image container gradient -->
+    <linearGradient id="img-bg" x1="0" y1="0" x2="300" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- WhatsApp CTA Button gradient -->
+    <linearGradient id="wa-btn" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25D366"/>
+      <stop offset="100%" stop-color="#1EBE5D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient background spot for contrast demo -->
+  <circle cx="280" cy="80" r="120" fill="#f59e0b" fill-opacity="0.15" filter="blur(40px)"/>
+  <circle cx="60" cy="420" r="100" fill="#dc2626" fill-opacity="0.12" filter="blur(40px)"/>
+
+  <!-- Liquid Glass Card Body -->
+  <rect x="2" y="2" width="336" height="496" rx="20" fill="url(#card-glass-fill)" stroke="url(#card-border)" stroke-width="1.5"/>
+
+  <!-- Product Image Area -->
+  <rect x="20" y="20" width="300" height="200" rx="14" fill="url(#img-bg)" stroke="#334155" stroke-width="1"/>
+  <text x="170" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b" font-weight="500">[ FOTO DEL PRODUCTO ]</text>
+
+  <!-- Stock Badge -->
+  <rect x="32" y="32" width="140" height="26" rx="13" fill="#0f172a" fill-opacity="0.8" stroke="#22c55e" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="44" cy="45" r="4" fill="#22c55e"/>
+  <text x="56" y="49" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#4ade80">STOCK INMEDIATO</text>
+
+  <!-- Category & SKU -->
+  <text x="24" y="248" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f59e0b" letter-spacing="1">TECNOLOGÍA &amp; STREAMING</text>
+  <text x="316" y="248" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b">SKU: YJW-9982</text>
+
+  <!-- Title -->
+  <text x="24" y="278" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Aro de Luz LED 26cm + Trípode</text>
+  <text x="24" y="296" font-family="system-ui, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Master Carton x 20 unidades</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="316" x2="316" y2="316" stroke="#334155" stroke-opacity="0.6" stroke-width="1"/>
+
+  <!-- Price Section -->
+  <text x="24" y="344" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94a3b8">MAYORISTA (X Bulto)</text>
+  <text x="24" y="372" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff">$4.990 <tspan font-size="13" font-weight="500" fill="#94a3b8">c/u</tspan></text>
+
+  <text x="316" y="344" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748b">DETALLE (Local)</text>
+  <text x="316" y="372" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#64748b">$8.990</text>
+
+  <!-- WhatsApp Button (Liquid Button) -->
+  <g transform="translate(20, 420)">
+    <rect width="300" height="46" rx="12" fill="url(#wa-btn)"/>
+    <text x="150" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Consultar por WhatsApp</text>
+  </g>
+</svg>
