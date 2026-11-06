@@ -1,1 +1,13 @@
-{}
+{
+  "project": "projects/10261131350846029804",
+  "designSystem": "assets/13374127ac724e0e901a68623856a07c",
+  "latestScreen": {
+    "name": "projects/10261131350846029804/screens/8bab3d026faa4cdfbafa1ebe064ad50f",
+    "title": "Mayte Emporio - Kintsugi Black Portoro & Mayorista Chile",
+    "width": 1280,
+    "height": 4835,
+    "deviceType": "DESKTOP",
+    "htmlFile": "projects/10261131350846029804/files/956a068b8d4c4635a751f1746832819e",
+    "localPath": "design/landing/index.html"
+  }
+}
