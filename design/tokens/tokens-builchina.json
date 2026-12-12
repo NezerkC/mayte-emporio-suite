@@ -1,0 +1,80 @@
+{
+  "$description": "Mayte Emporio design tokens. Phase 1 Digital Showcase (Stock, Precios por Menor/Mayor y Ofertas) using Nero Portoro & Kintsugi 24K palette extracted from web marble references.",
+  "color": {
+    "marble-dark": {
+      "950": { "value": "#0f1115", "role": "Obsidian slate canvas background (from black-marble-gold-ref-3.jpg)" },
+      "900": { "value": "#131210", "role": "Warm basalt card and container surface (from black-marble-gold-ref-6.jpg)" },
+      "800": { "value": "#26231b", "role": "Smoky mineral slate elevated surface (from black-marble-gold-ref-2.jpg)" },
+      "700": { "value": "#303031", "role": "Portoro gray mineral stratum border and divider (from black-marble-gold-ref-4.jpg)" }
+    },
+    "marble-light": {
+      "50": { "value": "#f5f2eb", "role": "Warm stone primary text" },
+      "100": { "value": "#ebe5d8", "role": "Secondary warm stone highlight" },
+      "300": { "value": "#a8a296", "role": "Muted mineral quartz labels and metadata" },
+      "500": { "value": "#6e685f", "role": "Subtle SKU and struck-through price text" }
+    },
+    "gold": {
+      "deep": { "value": "#594116", "role": "Oxidized bronze fissure shadow edge (from black-marble-gold-ref-6.jpg)" },
+      "base": { "value": "#ad7b1a", "role": "24K molten gold vein body and active borders (from black-marble-gold-ref-6.jpg)" },
+      "mid": { "value": "#ae864c", "role": "Satin Portoro gold accents and icons (from black-marble-gold-ref-4.jpg)" },
+      "highlight": { "value": "#e7af21", "role": "Intense specular gold for Wholesale Price and Offer badges (from black-marble-gold-ref-6.jpg)" },
+      "specular": { "value": "#ebcd80", "role": "Gold leaf highlight and gradient peak (from black-marble-gold-ref-3.jpg)" }
+    },
+    "showcase": {
+      "bg": { "value": "#0f1115", "role": "Main digital showcase background" },
+      "surface": { "value": "rgba(19, 18, 16, 0.86)", "role": "Warm basalt product card surface" },
+      "surface-offer": { "value": "rgba(38, 35, 27, 0.88)", "role": "Highlighted offer card surface" },
+      "text": { "value": "#f5f2eb", "role": "Primary product and retail price text" },
+      "text-muted": { "value": "#a8a296", "role": "Secondary product description and unit count" },
+      "border": { "value": "rgba(173, 123, 26, 0.35)", "role": "Standard Kintsugi card border" },
+      "border-strong": { "value": "rgba(231, 175, 33, 0.75)", "role": "Wholesale price box and Offer highlight border" }
+    },
+    "status": {
+      "in-stock": { "value": "#10b981", "role": "Available stock indicator" },
+      "in-stock-text": { "value": "#34d399", "role": "In stock badge text" },
+      "low-stock": { "value": "#d97706", "role": "Low stock / last units warning" },
+      "out-of-stock": { "value": "#ef4444", "role": "Depleted stock indicator" },
+      "offer-badge": { "value": "#e7af21", "role": "Promotional discount badge background" }
+    }
+  },
+  "gradient": {
+    "kintsugi-seam": { "value": "linear-gradient(135deg, #594116 0%, #ad7b1a 35%, #e7af21 68%, #ebcd80 100%)" },
+    "gold-text": { "value": "linear-gradient(135deg, #ebcd80 0%, #e7af21 55%, #ad7b1a 100%)" },
+    "basalt-overlay": { "value": "linear-gradient(180deg, rgba(15, 17, 21, 0.74) 0%, rgba(19, 18, 16, 0.88) 55%, rgba(15, 17, 21, 0.94) 100%)" },
+    "card-overlay": { "value": "linear-gradient(155deg, rgba(19, 18, 16, 0.84) 0%, rgba(15, 17, 21, 0.93) 100%)" }
+  },
+  "font": {
+    "family": {
+      "display": { "value": "'Plus Jakarta Sans', system-ui, sans-serif" },
+      "sans": { "value": "'Inter', system-ui, -apple-system, sans-serif" },
+      "mono": { "value": "'JetBrains Mono', monospace" }
+    },
+    "size": {
+      "xs": { "value": "11px" },
+      "sm": { "value": "13px" },
+      "base": { "value": "15px" },
+      "lg": { "value": "18px" },
+      "xl": { "value": "24px" },
+      "price": { "value": "28px" },
+      "display": { "value": "48px" }
+    },
+    "weight": {
+      "regular": { "value": "400" },
+      "medium": { "value": "500" },
+      "semibold": { "value": "600" },
+      "bold": { "value": "700" },
+      "black": { "value": "800" }
+    }
+  },
+  "radius": {
+    "pill": { "value": "999px" },
+    "sm": { "value": "6px" },
+    "md": { "value": "12px" },
+    "lg": { "value": "16px" },
+    "card": { "value": "18px" }
+  },
+  "shadow": {
+    "gold-glow": { "value": "0 0 24px rgba(231, 175, 33, 0.22), inset 0 1px 0 rgba(235, 205, 128, 0.28)" },
+    "card-soft": { "value": "0 14px 34px rgba(0, 0, 0, 0.55)" }
+  }
+}

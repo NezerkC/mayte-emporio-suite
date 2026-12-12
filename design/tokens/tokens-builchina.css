@@ -1,0 +1,32 @@
+:root {
+  /* === CARLITOS EMPORIO: Nero Portoro Black Marble & 24K Gold Kintsugi === */
+  --carlitos-bg-950: #0F1115;
+  --carlitos-surface-900: #131210;
+  --carlitos-surface-800: #26231B;
+  --carlitos-border-700: #303031;
+  --carlitos-gold-deep: #594116;
+  --carlitos-gold-base: #AD7B1A;
+  --carlitos-gold-mid: #AE864C;
+  --carlitos-gold-highlight: #E7AF21;
+  --carlitos-gold-specular: #EBCD80;
+  --carlitos-text-primary: #F5F2EB;
+  --carlitos-text-muted: #A8A296;
+
+  /* === MAYTE EMPORIO: Velvet Plum, Rose Pink & Lavender SVG Butterflies/Hearts === */
+  --mayte-bg-950: #170826;
+  --mayte-surface-900: #240D3A;
+  --mayte-surface-800: #351452;
+  --mayte-border-700: #58217A;
+  --mayte-pink-deep: #9D174D;
+  --mayte-pink-base: #EC4899;
+  --mayte-pink-highlight: #F472B6;
+  --mayte-pink-specular: #FBCFE8;
+  --mayte-purple-accent: #C084FC;
+  --mayte-text-primary: #FDF2F8;
+  --mayte-text-muted: #E9D5FF;
+
+  /* === SHARED STATUS SEMAPHORE (Phase 1 Showcase) === */
+  --status-in-stock: #10B981;
+  --status-low-stock: #D97706;
+  --status-out-of-stock: #EF4444;
+}
